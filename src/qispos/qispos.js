@@ -1,5 +1,5 @@
-/*
- * BTU QISPOS Enhancer v2.0 — Privacy-First UI & UX Enhancements (document_idle)
+﻿/*
+ * BTU QISPOS Enhancer v2.0 â€” Privacy-First UI & UX Enhancements (document_idle)
  *
  * Security & Privacy Invariants:
  *  - Zero network calls (no remote requests, assets, analytics, or telemetry).
@@ -10,14 +10,705 @@
 (() => {
   'use strict';
 
+  if (document.documentElement.dataset.btuInit === '1') return;
+
+  // Curated BTU student links shared between QISPOS 11 & myBTU
+  const BTU_IMPORTANT_LINKS = [
+    {
+      title: 'Exam Portal',
+      href: 'https://www.b-tu.de/qispos11/',
+      desc: 'Exam registration and grade overview. Register here before sitting any course exam.'
+    },
+    {
+      title: 'Moodle Portal',
+      href: 'https://www.b-tu.de/elearning/btu/my/',
+      desc: 'Course materials and assignments. Limited courses may require an enrollment key.'
+    },
+    {
+      title: 'Project Portal',
+      href: 'https://www.b-tu.de/elearning/projekte/?lang=en',
+      desc: 'BTU projects, events, German language courses, qualifications, and trainings.'
+    },
+    {
+      title: 'Student Service',
+      href: 'https://www.b-tu.de/myBTU/',
+      desc: 'Semester fee bills, enrollment certificates, transcripts, personal details, and requests.'
+    },
+    {
+      title: 'GitLab Account',
+      href: 'https://git.informatik.tu-cottbus.de/',
+      desc: 'BTU-hosted GitLab for official course repos and personal coding projects.'
+    },
+    {
+      title: 'Web Mail',
+      href: 'https://www.b-tu.de/webmail/',
+      desc: 'Official BTU email inbox for communication with university offices and lecturers.'
+    },
+    {
+      title: 'Semester Ticket',
+      href: 'https://fsr-ai.de/semester-ticket',
+      desc: 'Regional trains, S-Bahn, buses, boats, and trams covered by your semester ticket.'
+    },
+    {
+      title: 'Cottbus Guide',
+      href: 'https://drive.google.com/drive/folders/1pNFKhZh3OrxGtEFzuS-OwK43_vnVf8R_',
+      desc: 'Student living guide for Cottbus: banks, SIM cards, gyms, groceries, jobs, and more.'
+    },
+    {
+      title: 'BTU Cloud',
+      href: 'https://www.b-tu.de/owncloud/apps/files/files',
+      desc: 'Cloud storage to sync and share files or folders with students, lecturers, or via links.'
+    },
+    {
+      title: 'Email Forwarding',
+      href: 'https://www.b-tu.de/account/index?cmd=setforward',
+      desc: 'Forward your BTU emails automatically to your personal email inbox.'
+    },
+    {
+      title: 'BTU MOFI',
+      href: 'https://btu-mofi.com/',
+      desc: 'Module finder and student community portal for BTU Cottbus-Senftenberg.'
+    }
+  ];
+
+  const BTU_MOBILE_APPS = [
+    {
+      label: 'Android App',
+      href: 'https://play.google.com/store/apps/details?id=eu.campusapp.android.beta&hl=de'
+    },
+    {
+      label: 'iOS App',
+      href: 'https://apps.apple.com/de/app/btu-campus-app/id626792261'
+    }
+  ];
+
+  function createBtuLinksHub(headingText) {
+    const section = document.createElement('section');
+    section.className = 'btu-links-hub btu-injected';
+    section.id = 'btu-links-hub';
+    section.setAttribute('aria-label', headingText);
+
+    const h = document.createElement('h2');
+    h.className = 'btu-links-heading';
+    h.textContent = headingText;
+    section.appendChild(h);
+
+    const grid = document.createElement('div');
+    grid.className = 'btu-links-grid';
+
+    for (const item of BTU_IMPORTANT_LINKS) {
+      const a = document.createElement('a');
+      a.className = 'btu-link-card';
+      a.href = item.href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+
+      const title = document.createElement('div');
+      title.className = 'btu-link-card-title';
+      const titleText = document.createElement('span');
+      titleText.textContent = item.title;
+      const arrow = document.createElement('span');
+      arrow.className = 'btu-link-card-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = 'â†—';
+      title.appendChild(titleText);
+      title.appendChild(arrow);
+
+      const desc = document.createElement('div');
+      desc.className = 'btu-link-card-desc';
+      desc.textContent = item.desc;
+
+      a.appendChild(title);
+      a.appendChild(desc);
+      grid.appendChild(a);
+    }
+
+    section.appendChild(grid);
+
+    // Mobile Application strip
+    const appBanner = document.createElement('div');
+    appBanner.className = 'btu-app-banner';
+
+    const appInfo = document.createElement('div');
+    appInfo.className = 'btu-app-info';
+    const appTitle = document.createElement('div');
+    appTitle.className = 'btu-app-title';
+    appTitle.textContent = 'BTU Campus Mobile App';
+    const appDesc = document.createElement('div');
+    appDesc.className = 'btu-app-desc';
+    appDesc.textContent =
+      'Manage courses, access Moodle and Webmail, check grades, and build your course schedule on mobile.';
+    appInfo.appendChild(appTitle);
+    appInfo.appendChild(appDesc);
+
+    const appActions = document.createElement('div');
+    appActions.className = 'btu-app-actions';
+    for (const app of BTU_MOBILE_APPS) {
+      const btn = document.createElement('a');
+      btn.className = 'btu-app-btn';
+      btn.href = app.href;
+      btn.target = '_blank';
+      btn.rel = 'noopener noreferrer';
+      btn.textContent = `${app.label} â†—`;
+      appActions.appendChild(btn);
+    }
+
+    appBanner.appendChild(appInfo);
+    appBanner.appendChild(appActions);
+    section.appendChild(appBanner);
+
+    return section;
+  }
+
+  // ---------- Floating Bottom-Left "BTU Hub" Popover (Links + Settings + About) ----------
+
+  function initFloatingHubPopover() {
+    if (document.querySelector('.btu-fab-wrap')) return;
+
+    const PREF_DEFAULTS = {
+      enabled: true,
+      theme: 'light',
+      density: 'comfortable',
+      showTableSearch: true,
+      showSessionTimer: true
+    };
+
+    const wrap = document.createElement('div');
+    wrap.className = 'btu-fab-wrap';
+
+    const popover = document.createElement('section');
+    popover.className = 'btu-popover';
+    popover.setAttribute('role', 'dialog');
+    popover.setAttribute('aria-label', 'BTU Hub');
+    popover.hidden = true;
+
+    // Header
+    const head = document.createElement('div');
+    head.className = 'btu-pop-head';
+
+    const titleWrap = document.createElement('div');
+    titleWrap.className = 'btu-pop-title';
+    const strong = document.createElement('strong');
+    strong.textContent = 'BTU Hub';
+    const sub = document.createElement('span');
+    sub.textContent = 'Links, settings & feedback Â· v3.0.0';
+    titleWrap.appendChild(strong);
+    titleWrap.appendChild(sub);
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'btu-pop-close';
+    closeBtn.setAttribute('aria-label', 'Close BTU Hub');
+    closeBtn.textContent = 'Ã—';
+
+    head.appendChild(titleWrap);
+    head.appendChild(closeBtn);
+    popover.appendChild(head);
+
+    // Tabs (BTU Links | Settings)
+    const tabRow = document.createElement('div');
+    tabRow.className = 'btu-pop-tabs';
+    tabRow.setAttribute('role', 'tablist');
+
+    const linksTab = document.createElement('button');
+    linksTab.type = 'button';
+    linksTab.className = 'btu-pop-tab is-active';
+    linksTab.textContent = 'BTU Links';
+
+    const settingsTab = document.createElement('button');
+    settingsTab.type = 'button';
+    settingsTab.className = 'btu-pop-tab';
+    settingsTab.textContent = 'Settings';
+
+    tabRow.appendChild(linksTab);
+    tabRow.appendChild(settingsTab);
+    popover.appendChild(tabRow);
+
+    // Body
+    const body = document.createElement('div');
+    body.className = 'btu-pop-body';
+
+    // Panel 1: BTU Links
+    const linksPanel = document.createElement('div');
+    linksPanel.className = 'btu-pop-panel';
+
+    const linksList = document.createElement('div');
+    linksList.className = 'btu-pop-links-list';
+    for (const item of BTU_IMPORTANT_LINKS) {
+      const a = document.createElement('a');
+      a.className = 'btu-pop-link-item';
+      a.href = item.href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+
+      const t = document.createElement('span');
+      t.className = 'btu-pop-link-title';
+      const tn = document.createElement('span');
+      tn.textContent = item.title;
+      const arr = document.createElement('span');
+      arr.textContent = 'â†—';
+      arr.setAttribute('aria-hidden', 'true');
+      t.appendChild(tn);
+      t.appendChild(arr);
+
+      const d = document.createElement('span');
+      d.className = 'btu-pop-link-desc';
+      d.textContent = item.desc;
+
+      a.appendChild(t);
+      a.appendChild(d);
+      linksList.appendChild(a);
+    }
+    linksPanel.appendChild(linksList);
+
+    const appsRow = document.createElement('div');
+    appsRow.className = 'btu-pop-apps';
+    for (const app of BTU_MOBILE_APPS) {
+      const ab = document.createElement('a');
+      ab.className = 'btu-pop-app-btn';
+      ab.href = app.href;
+      ab.target = '_blank';
+      ab.rel = 'noopener noreferrer';
+      ab.textContent = `${app.label} â†—`;
+      appsRow.appendChild(ab);
+    }
+    linksPanel.appendChild(appsRow);
+
+    // Panel 2: Settings (synced with chrome.storage.local)
+    const settingsPanel = document.createElement('div');
+    settingsPanel.className = 'btu-pop-panel';
+    settingsPanel.hidden = true;
+
+    const settingsList = document.createElement('div');
+    settingsList.className = 'btu-pop-settings';
+
+    function savePref(patch) {
+      if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+        chrome.storage.local.set(patch);
+      }
+      // Apply immediately to current page
+      if ('enabled' in patch) {
+        document.documentElement.dataset.btuEnhanced = patch.enabled ? 'true' : 'false';
+      }
+      if ('density' in patch) {
+        document.documentElement.dataset.btuDensity = patch.density;
+      }
+      if ('showTableSearch' in patch) {
+        document.documentElement.dataset.btuTableSearch = patch.showTableSearch ? 'true' : 'false';
+      }
+      if ('showSessionTimer' in patch) {
+        document.documentElement.dataset.btuSessionTimer = patch.showSessionTimer ? 'true' : 'false';
+      }
+      if ('theme' in patch) {
+        document.documentElement.dataset.btuThemePref = patch.theme;
+        if (patch.theme === 'system') {
+          const isDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.btuTheme = isDark ? 'dark' : 'light';
+        } else {
+          document.documentElement.dataset.btuTheme = patch.theme;
+        }
+      }
+    }
+
+    function makeToggleRow(labelText, key) {
+      const lbl = document.createElement('label');
+      lbl.className = 'btu-pop-toggle-row';
+      const span = document.createElement('span');
+      span.textContent = labelText;
+      const chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.addEventListener('change', () => savePref({ [key]: chk.checked }));
+      lbl.appendChild(span);
+      lbl.appendChild(chk);
+      return { el: lbl, input: chk };
+    }
+
+    function makeSegGroup(labelText, options, key) {
+      const g = document.createElement('div');
+      const l = document.createElement('div');
+      l.className = 'btu-pop-group-label';
+      l.textContent = labelText;
+      g.appendChild(l);
+
+      const seg = document.createElement('div');
+      seg.className = 'btu-pop-seg';
+      const buttons = [];
+      for (const opt of options) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btu-pop-seg-btn';
+        b.textContent = opt.label;
+        b.dataset.value = opt.value;
+        b.addEventListener('click', () => {
+          savePref({ [key]: opt.value });
+          for (const other of buttons) {
+            other.classList.toggle('is-active', other === b);
+          }
+        });
+        buttons.push(b);
+        seg.appendChild(b);
+      }
+      g.appendChild(seg);
+      return { el: g, buttons };
+    }
+
+    const enabledRow = makeToggleRow('Enable Enhanced UI', 'enabled');
+    const themeGroup = makeSegGroup(
+      'Appearance',
+      [
+        { label: 'Light', value: 'light' },
+        { label: 'Dark', value: 'dark' },
+        { label: 'System', value: 'system' }
+      ],
+      'theme'
+    );
+    const densityGroup = makeSegGroup(
+      'Table Density',
+      [
+        { label: 'Comfortable', value: 'comfortable' },
+        { label: 'Compact', value: 'compact' }
+      ],
+      'density'
+    );
+    const searchRow = makeToggleRow('Local search bar', 'showTableSearch');
+    const timerRow = makeToggleRow('Session idle timer', 'showSessionTimer');
+
+    settingsList.appendChild(enabledRow.el);
+    settingsList.appendChild(themeGroup.el);
+    settingsList.appendChild(densityGroup.el);
+    settingsList.appendChild(searchRow.el);
+    settingsList.appendChild(timerRow.el);
+    settingsPanel.appendChild(settingsList);
+
+    function syncSettingsUi(prefs) {
+      const p = Object.assign({}, PREF_DEFAULTS, prefs || {});
+      enabledRow.input.checked = p.enabled !== false;
+      searchRow.input.checked = p.showTableSearch !== false;
+      timerRow.input.checked = p.showSessionTimer !== false;
+      for (const b of themeGroup.buttons) {
+        b.classList.toggle('is-active', b.dataset.value === p.theme);
+      }
+      for (const b of densityGroup.buttons) {
+        b.classList.toggle('is-active', b.dataset.value === p.density);
+      }
+    }
+
+    if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+      chrome.storage.local.get(PREF_DEFAULTS, syncSettingsUi);
+      chrome.storage.onChanged.addListener((changes, area) => {
+        if (area === 'local') {
+          chrome.storage.local.get(PREF_DEFAULTS, syncSettingsUi);
+        }
+      });
+    } else {
+      syncSettingsUi(PREF_DEFAULTS);
+    }
+
+    body.appendChild(linksPanel);
+    body.appendChild(settingsPanel);
+    popover.appendChild(body);
+
+    // Footer (Developer Credit & Feedback)
+    const foot = document.createElement('div');
+    foot.className = 'btu-pop-foot';
+    const footBy = document.createElement('span');
+    footBy.textContent = 'Developed by Shazim Ali Mughal';
+    const footLinks = document.createElement('div');
+    footLinks.className = 'btu-pop-foot-links';
+
+    const fbLink = document.createElement('a');
+    fbLink.href = 'https://github.com/xHarry26/btu-portal-extension/issues';
+    fbLink.target = '_blank';
+    fbLink.rel = 'noopener noreferrer';
+    fbLink.textContent = 'Feature request / Bug';
+
+    const mailLink = document.createElement('a');
+    mailLink.href = 'mailto:ShazimAli.Mughal@b-tu.de';
+    mailLink.textContent = 'Email';
+
+    const ghLink = document.createElement('a');
+    ghLink.href = 'https://github.com/xHarry26/btu-portal-extension';
+    ghLink.target = '_blank';
+    ghLink.rel = 'noopener noreferrer';
+    ghLink.textContent = 'GitHub';
+
+    footLinks.appendChild(fbLink);
+    footLinks.appendChild(mailLink);
+    footLinks.appendChild(ghLink);
+    foot.appendChild(footBy);
+    foot.appendChild(footLinks);
+    popover.appendChild(foot);
+
+    // Toggle button
+    const fab = document.createElement('button');
+    fab.type = 'button';
+    fab.className = 'btu-fab-btn';
+    fab.setAttribute('aria-expanded', 'false');
+    fab.setAttribute('aria-haspopup', 'dialog');
+
+    const badge = document.createElement('span');
+    badge.className = 'btu-fab-badge';
+    badge.textContent = 'BTU';
+    const fabLabel = document.createElement('span');
+    fabLabel.textContent = 'Hub';
+    fab.appendChild(badge);
+    fab.appendChild(fabLabel);
+
+    function setOpen(open) {
+      popover.hidden = !open;
+      fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    linksTab.addEventListener('click', () => {
+      linksTab.classList.add('is-active');
+      settingsTab.classList.remove('is-active');
+      linksPanel.hidden = false;
+      settingsPanel.hidden = true;
+    });
+
+    settingsTab.addEventListener('click', () => {
+      settingsTab.classList.add('is-active');
+      linksTab.classList.remove('is-active');
+      settingsPanel.hidden = false;
+      linksPanel.hidden = true;
+    });
+
+    fab.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(popover.hidden);
+    });
+
+    closeBtn.addEventListener('click', () => setOpen(false));
+
+    document.addEventListener('click', (e) => {
+      if (!popover.hidden && !wrap.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !popover.hidden) {
+        setOpen(false);
+      }
+    });
+
+    wrap.appendChild(popover);
+    wrap.appendChild(fab);
+    document.body.appendChild(wrap);
+  }
+
+  const isMyBtu = (window.location.pathname || '').startsWith('/myBTU/');
+  if (isMyBtu) {
+    document.documentElement.dataset.btuInit = '1';
+    document.documentElement.dataset.btuPortal = 'mybtu';
+
+    function makeSvg(pathD) {
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '2');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      svg.setAttribute('aria-hidden', 'true');
+      for (const d of Array.isArray(pathD) ? pathD : [pathD]) {
+        const p = document.createElementNS(ns, 'path');
+        p.setAttribute('d', d);
+        svg.appendChild(p);
+      }
+      return svg;
+    }
+
+    function detectMyBtuLang() {
+      const htmlLang = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+      if (htmlLang.startsWith('en')) return 'en';
+      if (document.querySelector('a[href*="language=de"]')) return 'en';
+      return 'de';
+    }
+
+    const myLang = detectMyBtuLang();
+
+    function addPortalBar() {
+      if (document.querySelector('.btu-portal-bar')) return;
+      const bar = document.createElement('div');
+      bar.className = 'btu-portal-bar btu-injected';
+
+      const left = document.createElement('div');
+      left.className = 'btu-portal-bar-left';
+
+      const brand = document.createElement('span');
+      brand.className = 'btu-portal-pill-brand';
+      brand.textContent = 'BTU';
+      left.appendChild(brand);
+
+      const links = [
+        {
+          label: 'myBTU',
+          href: '/myBTU/pages/cs/sys/portal/hisinoneStartPage.faces',
+          current: true
+        },
+        {
+          label: myLang === 'de' ? 'QISPOS PrÃ¼fungen & Noten' : 'QISPOS Exams & Grades',
+          href: '/qispos11/rds?state=user&type=0&category=menu.browse&breadCrumbSource=&startpage=portal.vm&chco=y',
+          current: false
+        },
+        {
+          label: myLang === 'de' ? 'Studierendenservice' : 'Student Service',
+          href: '/myBTU/pages/cm/stu/studyService/start.xhtml?_flowId=studyservice-flow&navigationPosition=hisinoneMeinStudium%2ChisinoneStudyservice&recordRequest=true',
+          current: false
+        },
+        {
+          label: myLang === 'de' ? 'AntrÃ¤ge' : 'Requests',
+          href: '/myBTU/pages/cm/stu/onlineRequest/start.xhtml?_flowId=onlineRequestMenu-flow&navigationPosition=userinformation%2ConlineRequests',
+          current: false
+        }
+      ];
+
+      for (const item of links) {
+        const a = document.createElement('a');
+        a.className = `btu-portal-link${item.current ? ' is-current' : ''}`;
+        a.href = item.href;
+        a.textContent = item.label;
+        left.appendChild(a);
+      }
+
+      const right = document.createElement('div');
+      right.className = 'btu-portal-bar-right';
+
+      const themeBtn = document.createElement('button');
+      themeBtn.type = 'button';
+      themeBtn.className = 'btu-portal-theme-btn';
+
+      function renderTheme() {
+        const isDark = document.documentElement.dataset.btuTheme === 'dark';
+        themeBtn.textContent = '';
+        themeBtn.appendChild(
+          makeSvg(
+            isDark
+              ? [
+                  'M12 3v2',
+                  'M12 19v2',
+                  'M4.93 4.93l1.41 1.41',
+                  'M17.66 17.66l1.41 1.41',
+                  'M3 12h2',
+                  'M19 12h2',
+                  'M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8z'
+                ]
+              : 'M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z'
+          )
+        );
+        const span = document.createElement('span');
+        span.textContent = isDark
+          ? myLang === 'de' ? 'Hell' : 'Light'
+          : myLang === 'de' ? 'Dunkel' : 'Dark';
+        themeBtn.appendChild(span);
+      }
+
+      themeBtn.addEventListener('click', () => {
+        const next = document.documentElement.dataset.btuTheme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.btuTheme = next;
+        document.documentElement.dataset.btuThemePref = next;
+        renderTheme();
+        if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+          chrome.storage.local.set({ theme: next });
+        }
+      });
+
+      new MutationObserver(renderTheme).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-btu-theme']
+      });
+      renderTheme();
+      right.appendChild(themeBtn);
+
+      bar.appendChild(left);
+      bar.appendChild(right);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+
+    function hidePwaBanner() {
+      const candidates = document.querySelectorAll('button, a');
+      for (const el of candidates) {
+        const txt = (el.textContent || '').toLowerCase();
+        if (txt.includes('install hisinone as app') || txt.includes('hide installbutton')) {
+          el.classList.add('btu-mybtu-hidden-pwa');
+          const parent = el.parentElement;
+          if (parent && parent.querySelectorAll('button, a').length <= 3) {
+            parent.classList.add('btu-mybtu-hidden-pwa');
+          }
+        }
+      }
+    }
+
+    function normalizeMixedHeadings() {
+      if (myLang !== 'en') return;
+      for (const h of document.querySelectorAll('h2, h3')) {
+        if ((h.textContent || '').trim() === 'Studierendenausweis') {
+          h.textContent = 'Student ID Card';
+        }
+      }
+    }
+
+    function addMyBtuFooterCredit() {
+      if (document.querySelector('.btu-ext-credit')) return;
+      const credit = document.createElement('div');
+      credit.className = 'btu-ext-credit btu-injected';
+
+      const by = document.createElement('span');
+      by.textContent = 'BTU Portal Enhancer v3.0.0 Â· by Shazim Ali Mughal';
+
+      const sep1 = document.createElement('span');
+      sep1.textContent = 'Â·';
+      sep1.setAttribute('aria-hidden', 'true');
+
+      const fb = document.createElement('a');
+      fb.href = 'https://github.com/xHarry26/btu-portal-extension/issues';
+      fb.target = '_blank';
+      fb.rel = 'noopener noreferrer';
+      fb.textContent = myLang === 'de' ? 'Feedback / Feature-Wunsch' : 'Feedback / Feature request';
+
+      const sep2 = document.createElement('span');
+      sep2.textContent = 'Â·';
+      sep2.setAttribute('aria-hidden', 'true');
+
+      const mail = document.createElement('a');
+      mail.href = 'mailto:ShazimAli.Mughal@b-tu.de';
+      mail.textContent = 'ShazimAli.Mughal@b-tu.de';
+
+      credit.appendChild(by);
+      credit.appendChild(sep1);
+      credit.appendChild(fb);
+      credit.appendChild(sep2);
+      credit.appendChild(mail);
+
+      const foot = document.querySelector('footer, [role="complementary"]');
+      if (foot) foot.appendChild(credit);
+      else document.body.appendChild(credit);
+    }
+
+    function addMyBtuLinksHub() {
+      // Links live strictly inside the floating BTU Hub popover to keep the page clean.
+      return;
+    }
+
+    addPortalBar();
+    hidePwaBanner();
+    normalizeMixedHeadings();
+    addMyBtuLinksHub();
+    addMyBtuFooterCredit();
+      return;
+  }
+
   const portalRoot =
     document.getElementById('BTUwrapper') ||
     document.getElementById('wrapper') ||
     document.querySelector('.divcontent');
   if (!portalRoot) return;
 
-  if (document.documentElement.dataset.btuInit === '1') return;
   document.documentElement.dataset.btuInit = '1';
+  document.documentElement.dataset.btuPortal = 'qispos';
 
   function detectLang() {
     const langLink = document.querySelector(
@@ -36,7 +727,7 @@
 
   const COPY = {
     de: {
-      brandSub: 'Studierendenportal · QISPOS',
+      brandSub: 'Studierendenportal Â· QISPOS',
       sidebarTitle: 'Navigation',
       switchToOther: 'English',
       darkMode: 'Dunkel',
@@ -45,37 +736,37 @@
       sessionLabel: 'Sitzung',
       sessionExpired: 'Sitzung evtl. abgelaufen',
       sessionTitle:
-        'Lokale Schätzung der verbleibenden QISPOS-Inaktivitätszeit seit dem letzten Seitenaufruf.',
+        'Lokale SchÃ¤tzung der verbleibenden QISPOS-InaktivitÃ¤tszeit seit dem letzten Seitenaufruf.',
       dashboardIntro:
         'Schnellzugriff auf die wichtigsten Bereiche Ihres BTU-Studierendenportals.',
       examsDesc:
-        'Modulprüfungen an- oder abmelden, angemeldete Prüfungen prüfen und Notenübersicht einsehen.',
-      examsTags: ['An-/Abmeldung', 'Angemeldete Prüfungen', 'Notenübersicht', 'Auflagenmodule'],
+        'ModulprÃ¼fungen an- oder abmelden, angemeldete PrÃ¼fungen prÃ¼fen und NotenÃ¼bersicht einsehen.',
+      examsTags: ['An-/Abmeldung', 'Angemeldete PrÃ¼fungen', 'NotenÃ¼bersicht', 'Auflagenmodule'],
       studyingDesc: 'Studienbescheinigungen verifizieren und allgemeine Studieninformationen.',
-      docsDesc: 'Offizielle Handbücher und Anleitungen zum QISPOS-Portal.',
-      genericCardDesc: 'Bereich im BTU QISPOS-Portal öffnen.',
+      docsDesc: 'Offizielle HandbÃ¼cher und Anleitungen zum QISPOS-Portal.',
+      genericCardDesc: 'Bereich im BTU QISPOS-Portal Ã¶ffnen.',
       subitemDescs: {
-        prfAnmStudent: 'Für Modulprüfungen anmelden oder bestehende Anmeldungen zurückziehen.',
-        examsinfosStudent: 'Alle aktuell angemeldeten Modulprüfungen und Termine im Überblick.',
-        notenspiegelStudent: 'Leistungsnachweise, bestandene Module und aktuelle Notenübersicht.',
-        studentAuflage: 'Übersicht über eventuell zugewiesene Auflagenmodule.',
-        verify: 'Echtheit ausgestellter Studienbescheinigungen online prüfen.'
+        prfAnmStudent: 'FÃ¼r ModulprÃ¼fungen anmelden oder bestehende Anmeldungen zurÃ¼ckziehen.',
+        examsinfosStudent: 'Alle aktuell angemeldeten ModulprÃ¼fungen und Termine im Ãœberblick.',
+        notenspiegelStudent: 'Leistungsnachweise, bestandene Module und aktuelle NotenÃ¼bersicht.',
+        studentAuflage: 'Ãœbersicht Ã¼ber eventuell zugewiesene Auflagenmodule.',
+        verify: 'Echtheit ausgestellter Studienbescheinigungen online prÃ¼fen.'
       },
-      tableSearchPlaceholder: 'Tabelle lokal durchsuchen (Modul, Nummer, Semester …)',
-      treeSearchPlaceholder: 'Prüfungsbaum lokal filtern (Modulname oder Nummer …)',
-      tableCount: (shown, total) => `${shown} von ${total} Einträgen`,
+      tableSearchPlaceholder: 'Tabelle lokal durchsuchen (Modul, Nummer, Semester â€¦)',
+      treeSearchPlaceholder: 'PrÃ¼fungsbaum lokal filtern (Modulname oder Nummer â€¦)',
+      tableCount: (shown, total) => `${shown} von ${total} EintrÃ¤gen`,
       treeCount: (shown, total) => `${shown} von ${total} Modulen`,
       allCategoriesTab: 'Alle',
       registeredOnly: 'Nur Angemeldete',
-      expandAllCats: (n) => `Alle ${n} Kategorien öffnen`,
-      expandingCats: (done, total) => `Öffne Kategorie ${done} / ${total} …`,
-      allCatsOpen: 'Alle Kategorien geöffnet',
-      loadingDetails: 'Lade Termine …',
+      expandAllCats: (n) => `Alle ${n} Kategorien Ã¶ffnen`,
+      expandingCats: (done, total) => `Ã–ffne Kategorie ${done} / ${total} â€¦`,
+      allCatsOpen: 'Alle Kategorien geÃ¶ffnet',
+      loadingDetails: 'Lade Termine â€¦',
       clearSearch: 'Suche leeren',
       dismissNotice: 'Hinweis ausblenden'
     },
     en: {
-      brandSub: 'Student Portal · QISPOS',
+      brandSub: 'Student Portal Â· QISPOS',
       sidebarTitle: 'Navigation',
       switchToOther: 'Deutsch',
       darkMode: 'Dark',
@@ -100,16 +791,16 @@
         studentAuflage: 'View assigned support or conditional requirement modules.',
         verify: 'Verify the authenticity of official BTU study certificates.'
       },
-      tableSearchPlaceholder: 'Filter table locally (module, code, term…)',
-      treeSearchPlaceholder: 'Filter exam tree locally (module name or code…)',
+      tableSearchPlaceholder: 'Filter table locally (module, code, termâ€¦)',
+      treeSearchPlaceholder: 'Filter exam tree locally (module name or codeâ€¦)',
       tableCount: (shown, total) => `${shown} of ${total} rows`,
       treeCount: (shown, total) => `${shown} of ${total} modules`,
       allCategoriesTab: 'All',
       registeredOnly: 'Registered only',
       expandAllCats: (n) => `Expand all ${n} categories`,
-      expandingCats: (done, total) => `Opening category ${done} / ${total}…`,
+      expandingCats: (done, total) => `Opening category ${done} / ${total}â€¦`,
       allCatsOpen: 'All categories open',
-      loadingDetails: 'Loading details…',
+      loadingDetails: 'Loading detailsâ€¦',
       clearSearch: 'Clear search',
       dismissNotice: 'Dismiss notice'
     }
@@ -260,6 +951,16 @@
     const services = header ? header.querySelector('.services') : null;
     if (!services) return;
 
+    // Cross-portal quick link to myBTU
+    if (!services.querySelector('.btu-mybtu-link')) {
+      const myBtuLink = document.createElement('a');
+      myBtuLink.className = 'btu-ctrl-btn btu-mybtu-link btu-injected';
+      myBtuLink.href = '/myBTU/pages/cs/sys/portal/hisinoneStartPage.faces';
+      myBtuLink.textContent = 'myBTU â†—';
+      myBtuLink.style.textDecoration = 'none';
+      services.insertBefore(myBtuLink, services.firstChild);
+    }
+
     // Upgrade native DE/EN language toggle with visible label
     const langLink = services.querySelector(
       'a[href*="state=user"][href*="type=5"][href*="language="]'
@@ -334,7 +1035,7 @@
     closeBtn.className = 'btu-banner-close btu-injected';
     closeBtn.setAttribute('aria-label', T.dismissNotice);
     closeBtn.title = T.dismissNotice;
-    closeBtn.textContent = '×';
+    closeBtn.textContent = 'Ã—';
     closeBtn.addEventListener('click', () => {
       banner.classList.add('btu-banner-dismissed');
     });
@@ -362,7 +1063,7 @@
     const arrow = document.createElement('span');
     arrow.className = 'btu-card-arrow';
     arrow.setAttribute('aria-hidden', 'true');
-    arrow.textContent = '→';
+    arrow.textContent = 'â†’';
 
     head.appendChild(iconWrap);
     head.appendChild(titleEl);
@@ -573,11 +1274,11 @@
 
   function isSlotDetailRow(li) {
     const txt = getOwnTextWithoutNestedLists(li);
-    if (/^(datum|date|prüfer|examiner|termin|attempt)\s*:/i.test(txt)) return true;
+    if (/^(datum|date|prÃ¼fer|examiner|termin|attempt)\s*:/i.test(txt)) return true;
     const links = Array.from(li.querySelectorAll('a[href]')).filter((a) => a.closest('li') === li);
     return links.some((a) => {
       const t = (a.textContent || '').toLowerCase();
-      return t.includes('prüfung anmelden') || t.includes('register for exam');
+      return t.includes('prÃ¼fung anmelden') || t.includes('register for exam');
     });
   }
 
@@ -594,7 +1295,7 @@
           src.includes('modul') ||
           src.includes('anm') ||
           alt.includes('modul') ||
-          alt.includes('prüfung') ||
+          alt.includes('prÃ¼fung') ||
           alt.includes('exam')
         );
       });
@@ -686,7 +1387,7 @@
         ) {
           a.classList.add('btu-tree-cancel');
         } else if (
-          txt.includes('prüfung anmelden') ||
+          txt.includes('prÃ¼fung anmelden') ||
           txt.includes('register for exam') ||
           href.includes('anmeld')
         ) {
@@ -734,6 +1435,25 @@
     return { moduleItems, collapsedCategories, categoryFolders };
   }
 
+  function isExamTreePage() {
+    const href = window.location.href || '';
+    if (
+      href.includes('state=helpdoc') ||
+      href.includes('state=sitemap') ||
+      href.includes('state=template') ||
+      href.includes('state=verify')
+    ) {
+      return false;
+    }
+    return (
+      href.includes('state=prfAnmStudent') ||
+      href.includes('struct=auswahlBaum') ||
+      href.includes('moduleParameter=prfAnmStudent') ||
+      href.includes('state=examsinfosStudent') ||
+      href.includes('state=notenspiegelStudent')
+    );
+  }
+
   function findMainTreeInDoc(doc) {
     const area = doc.querySelector('.content_max_portal_qis, .content_max, .content');
     if (!area) return null;
@@ -742,15 +1462,20 @@
         return false;
       }
       if (ul.parentElement && ul.parentElement.closest('ul')) return false;
-      const isNestedTree = Boolean(ul.querySelector('ul li'));
       const isTreelist = ul.classList.contains('treelist') || Boolean(ul.querySelector('li.treelist'));
-      const hasManyIconLinks = ul.querySelectorAll('li a[href]').length >= 3 && Boolean(ul.querySelector('li img'));
-      return isNestedTree || isTreelist || hasManyIconLinks;
+      const hasTreeParams = Boolean(
+        ul.querySelector('a[href*="auswahlBaum"], a[href*="expand="], a[href*="nodeID="]')
+      );
+      const hasNestedModuleCodes = Array.from(ul.querySelectorAll('li a[href]')).some((a) =>
+        /^\d{4,6}\s/.test((a.textContent || '').trim())
+      );
+      return isTreelist || hasTreeParams || hasNestedModuleCodes;
     });
     return uls[0] || null;
   }
 
   function enhanceExamTree() {
+    if (!isExamTreePage()) return;
     const mainArea = document.querySelector('.content_max_portal_qis, .content_max, .content');
     if (!mainArea) return;
 
@@ -759,6 +1484,9 @@
     treeRoot.dataset.btuTreeEnhanced = '1';
 
     let state = classifyAndStyleTree(treeRoot);
+
+    // Don't attach an empty useless search bar when there are no modules or categories to expand
+    if (state.moduleItems.length === 0 && state.collapsedCategories.length === 0) return;
 
     // Build Search + Expand-All Categories toolbar
     const toolbar = document.createElement('div');
@@ -780,7 +1508,7 @@
     clearBtn.className = 'btu-table-search-clear';
     clearBtn.setAttribute('aria-label', T.clearSearch);
     clearBtn.title = T.clearSearch;
-    clearBtn.textContent = '×';
+    clearBtn.textContent = 'Ã—';
 
     searchWrap.appendChild(input);
     searchWrap.appendChild(clearBtn);
@@ -1179,7 +1907,7 @@
       clearBtn.className = 'btu-table-search-clear';
       clearBtn.setAttribute('aria-label', T.clearSearch);
       clearBtn.title = T.clearSearch;
-      clearBtn.textContent = '×';
+      clearBtn.textContent = 'Ã—';
 
       searchWrap.appendChild(input);
       searchWrap.appendChild(clearBtn);
@@ -1276,10 +2004,10 @@
     credit.className = 'btu-ext-credit btu-injected';
 
     const by = document.createElement('span');
-    by.textContent = 'BTU QISPOS Enhancer v2.3.0 · by Shazim Ali Mughal';
+    by.textContent = 'BTU Portal Enhancer v3.0.0 Â· by Shazim Ali Mughal';
 
     const sep = document.createElement('span');
-    sep.textContent = '·';
+    sep.textContent = 'Â·';
     sep.setAttribute('aria-hidden', 'true');
 
     const feedback = document.createElement('a');
@@ -1288,9 +2016,19 @@
     feedback.rel = 'noopener noreferrer';
     feedback.textContent = LANG === 'de' ? 'Feedback / Feature-Wunsch' : 'Feedback / Feature request';
 
+    const sep2 = document.createElement('span');
+    sep2.textContent = 'Â·';
+    sep2.setAttribute('aria-hidden', 'true');
+
+    const mail = document.createElement('a');
+    mail.href = 'mailto:ShazimAli.Mughal@b-tu.de';
+    mail.textContent = 'ShazimAli.Mughal@b-tu.de';
+
     credit.appendChild(by);
     credit.appendChild(sep);
     credit.appendChild(feedback);
+    credit.appendChild(sep2);
+    credit.appendChild(mail);
     foot.appendChild(credit);
   }
 

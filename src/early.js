@@ -29,6 +29,8 @@
     if (!root) return;
 
     const enabled = prefs.enabled !== false;
+    const path = (window.location && window.location.pathname) || '';
+    root.dataset.btuPortal = path.startsWith('/myBTU/') ? 'mybtu' : 'qispos';
     root.dataset.btuEnhanced = enabled ? 'true' : 'false';
     root.dataset.btuTheme = resolveTheme(prefs.theme);
     root.dataset.btuThemePref = prefs.theme || 'light';

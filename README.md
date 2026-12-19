@@ -1,32 +1,39 @@
-# BTU QISPOS Enhancer (Chrome Extension)
+# BTU Portal Enhancer (Chrome Extension)
 
-A lightweight, **privacy-first**, dependency-free Manifest V3 Chrome extension that gives the **BTU Cottbus-Senftenberg QISPOS** student portal (`https://www.b-tu.de/qispos11/*`) a clean modern UI.
+A lightweight, **privacy-first**, dependency-free Manifest V3 Chrome extension with **isolated modules** for both **BTU Cottbus-Senftenberg QISPOS 11** (`https://www.b-tu.de/qispos11/*`) and **myBTU HISinOne** (`https://www.b-tu.de/myBTU/*`).
 
-**Developed by:** Shazim Ali Mughal ([xHarry26](https://github.com/xHarry26))  
+**Developed by:** Shazim Ali Mughal ([xHarry26](https://github.com/xHarry26)) · [ShazimAli.Mughal@b-tu.de](mailto:ShazimAli.Mughal@b-tu.de)  
 **Updates, bugs & feature requests:** [Open an Issue on GitHub](https://github.com/xHarry26/btu-portal-extension/issues)
 
-## Features (v2.3.0)
-- **Unified Modern App Shell:** Fuses the legacy stacked bars into a sleek header with BTU Navy status bar, brand mark, underline tabs, and a static non-overlapping footer.
-- **Light / Dark / System Theme:** Instant toggle in both the portal header and extension popup (saved locally via `chrome.storage.local`).
-- **Quick-Access Bento Dashboard:** Upgrades *"Meine Funktionen / My functions"* and *"Prüfungen / Exams"* into clean action cards without hardcoding `asi` tokens.
-- **Exam Registration Tree Overhaul (`prfAnmStudent`):**
-  - Auto-expands collapsed category folders by default via strictly same-origin QISPOS requests.
-  - **Category Tab Bar** (`All` + one tab per category with live module counts).
-  - Global local module search + **Registered only** filter chip.
-  - Inline course expansion (keeps scroll position, active tab, and search filter).
-  - Clean emerald **Register** and crimson **Cancel** action pills, plus calm amber callouts.
-- **Clean Data Tables & Local Search:** Responsive horizontal scrolling, comfortable/compact density, and instant client-side filtering.
-- **Prominent DE/EN Language Toggle & Session Idle Timer:** Surfaces the native language switcher and displays a local countdown estimate from `<logout maxtime="30">`.
-- **One-Click Original UI Toggle:** Turn enhancements off anytime from the extension popup.
+## Architecture (v3.0.0 — Zero Cross-Portal Interference)
+Chrome injects completely separate CSS & JS bundles per portal, so QISPOS styling **never** leaks into myBTU (and vice-versa):
+```text
+src/
+├── early.js              # Theme & preference loader (document_start)
+├── shared/
+│   ├── hub.css           # Floating bottom-right "BTU Hub" popover
+│   └── hub.js            # 11 curated BTU Links + Mobile Apps + live Settings
+├── qispos/
+│   ├── qispos.css        # 100% isolated QISPOS 11 redesign (Light & Dark)
+│   └── qispos.js         # Dashboard, Exam Tree auto-expand & tabs, table filter
+└── mybtu/
+    ├── mybtu.css         # 100% isolated non-breaking myBTU Safe Light Mode
+    └── mybtu.js          # Cross-portal quick bar, PWA cleanup, heading fixes
+```
 
-## Zero-Data-Leak Architecture
-- **Strict URL Scope:** Runs **only** on `https://www.b-tu.de/qispos11/*`. CAS login & 2FA (`/cas/login*`) are completely excluded.
-- **Minimal Permissions:** Only `"storage"` for UI preference flags (`enabled`, `theme`, `density`, `showTableSearch`, `showSessionTimer`).
-- **Zero External Requests:** No third-party APIs, analytics, trackers, or remote fonts/CDNs. The single same-origin `fetch` helper only requests `https://www.b-tu.de/qispos11/` links already on the page when expanding the exam tree.
-- **No Personal Data Stored:** Never reads, logs, stores, or transmits grades, exam registrations, cookies, or user status text.
+## Key Features
+- **Floating Bottom-Right `BTU Hub` Popover (Every Page):** Contains all **11 curated BTU links** (Exam Portal, Moodle, Project Portal, Student Service, GitLab, Web Mail, Semester Ticket, Cottbus Guide, BTU Cloud, Email Forwarding, **BTU MOFI**), **Android / iOS Campus App** links, live **Settings**, and **Feedback**.
+- **QISPOS 11 Redesign (`qispos/`):** Unified header, Light/Dark/System theme, Quick-Access Bento dashboard, Exam Registration Tree auto-expand + **Category Tab Bar** + inline course expansion + *Registered only* filter chip, clean data tables, DE/EN language pill, and session idle timer.
+- **myBTU Safe Polish (`mybtu/`):** Non-destructive cross-portal quick bar, hides the cluttered PWA install banner, normalizes mixed DE/EN headings (*Studierendenausweis* → *Student ID Card* in English mode), and keeps **Student Service** and the **Student ID Card** 100% legible.
+
+## Zero-Data-Leak Guarantee
+- **CAS Login & 2FA Excluded:** Never runs on `/cas/login*`.
+- **Minimal Permissions:** Only `"storage"` for local UI toggle preferences.
+- **No Personal Data Stored:** Never reads, logs, stores, or transmits grades, registrations, cookies, or user profile text.
+- **Zero External Requests:** No third-party APIs, analytics, trackers, or remote assets.
 
 ## Installation (Load Unpacked)
-1. Open Chrome and navigate to `chrome://extensions`.
-2. Turn on **Developer mode** (top-right switch).
-3. Click **Load unpacked** and select this repository folder (`btu-portal-extension`).
-4. Open or refresh the BTU QISPOS portal after signing in via CAS.
+1. Open Chrome and go to `chrome://extensions`.
+2. Turn on **Developer mode**.
+3. Click **Load unpacked** and select this repository folder.
+4. Refresh your QISPOS or myBTU tab after signing in via CAS.

@@ -191,27 +191,6 @@ body {
   transform: translateX(18px);
 }
 
-.privacy-box {
-  background: var(--ok-bg);
-  border: 1px solid var(--ok-border);
-  border-radius: 8px;
-  padding: 10px 12px;
-  color: var(--ok-text);
-}
-
-.privacy-title {
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.privacy-box ul {
-  margin: 0;
-  padding-left: 16px;
-  font-size: 11.5px;
-  line-height: 1.45;
-}
-
 .about-footer {
   border-top: 1px solid var(--border);
   padding-top: 10px;

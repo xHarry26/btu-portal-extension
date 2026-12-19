@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "BTU QISPOS Enhancer",
-  "version": "2.3.0",
-  "description": "Clean Modern BTU redesign for the BTU Cottbus-Senftenberg QISPOS portal. 100% local, zero data collection, CAS login excluded.",
+  "name": "BTU Portal Enhancer",
+  "version": "3.2.0",
+  "description": "Modern UI redesign for BTU Cottbus-Senftenberg QISPOS 11 + floating BTU Hub popover on myBTU. CAS login excluded.",
   "permissions": [
     "storage"
   ],
@@ -15,7 +15,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "BTU QISPOS Enhancer",
+    "default_title": "BTU Portal Enhancer",
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
@@ -32,7 +32,8 @@
         "src/early.js"
       ],
       "css": [
-        "src/styles.css"
+        "src/qispos/qispos.css",
+        "src/shared/hub.css"
       ],
       "run_at": "document_start"
     },
@@ -41,7 +42,35 @@
         "https://www.b-tu.de/qispos11/*"
       ],
       "js": [
-        "src/content.js"
+        "src/qispos/qispos.js",
+        "src/shared/hub.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.b-tu.de/myBTU/*"
+      ],
+      "exclude_matches": [
+        "https://www.b-tu.de/myBTU/pages/cm/stu/onlineRequest/*"
+      ],
+      "js": [
+        "src/early.js"
+      ],
+      "css": [
+        "src/shared/hub.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.b-tu.de/myBTU/*"
+      ],
+      "exclude_matches": [
+        "https://www.b-tu.de/myBTU/pages/cm/stu/onlineRequest/*"
+      ],
+      "js": [
+        "src/shared/hub.js"
       ],
       "run_at": "document_idle"
     }

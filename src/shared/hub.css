@@ -1,0 +1,410 @@
+/* ==========================================================================
+   BTU Portal Enhancer — Shared Bottom-Right "BTU Hub" Popover Styles
+   Loaded cleanly on both /qispos11/* and /myBTU/* without touching page layout.
+   ========================================================================== */
+
+.btu-fab-wrap {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 99990;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Open Sans", Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.btu-fab-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 9px 14px 9px 10px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: #002e54 !important;
+  color: #ffffff !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  box-shadow: 0 8px 24px rgba(0, 28, 56, 0.28) !important;
+  transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+.btu-fab-btn:hover {
+  background: #004f8c !important;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(0, 28, 56, 0.34) !important;
+}
+
+.btu-fab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0066b3, #3b9eff);
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.btu-popover {
+  width: 360px;
+  max-width: calc(100vw - 36px);
+  max-height: min(560px, calc(100vh - 96px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  border: 1px solid #dce4ee;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.22);
+  overflow: hidden;
+}
+
+html[data-btu-theme="dark"] .btu-popover {
+  border-color: #2c3e5a;
+  background: #111827;
+  color: #f1f5f9;
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.55);
+}
+
+.btu-popover[hidden] {
+  display: none !important;
+}
+
+.btu-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: #002e54;
+  color: #ffffff;
+}
+
+.btu-pop-title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.btu-pop-title strong {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.btu-pop-title span {
+  font-size: 11px;
+  color: rgba(241, 245, 249, 0.78);
+}
+
+.btu-pop-close {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 7px !important;
+  border: none !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.btu-pop-close:hover {
+  background: rgba(255, 255, 255, 0.24) !important;
+}
+
+.btu-pop-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+html[data-btu-theme="dark"] .btu-pop-tabs {
+  border-bottom-color: #24324a;
+  background: #162033;
+}
+
+.btu-pop-tab {
+  width: 100% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 7px 10px !important;
+  border-radius: 7px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: #475569 !important;
+  font-family: inherit !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+}
+
+html[data-btu-theme="dark"] .btu-pop-tab {
+  color: #cbd5e1 !important;
+}
+
+.btu-pop-tab.is-active {
+  background: #0066b3 !important;
+  color: #ffffff !important;
+}
+
+html[data-btu-theme="dark"] .btu-pop-tab.is-active {
+  background: #3b9eff !important;
+  color: #071220 !important;
+}
+
+.btu-pop-body {
+  padding: 12px 14px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+}
+
+.btu-pop-panel[hidden] {
+  display: none !important;
+}
+
+.btu-pop-links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.btu-pop-link-item {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  padding: 9px 11px !important;
+  border-radius: 8px !important;
+  border: 1px solid #e2e8f0 !important;
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  text-decoration: none !important;
+  transition: background-color 0.12s ease, border-color 0.12s ease !important;
+}
+
+html[data-btu-theme="dark"] .btu-pop-link-item {
+  border-color: #24324a !important;
+  background: #162033 !important;
+  color: #f1f5f9 !important;
+}
+
+.btu-pop-link-item:hover {
+  background: #eff5fc !important;
+  border-color: #93c5fd !important;
+  text-decoration: none !important;
+}
+
+html[data-btu-theme="dark"] .btu-pop-link-item:hover {
+  background: #1e2b45 !important;
+  border-color: #3b9eff !important;
+}
+
+.btu-pop-link-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.btu-pop-link-desc {
+  font-size: 11.5px;
+  color: #475569;
+  line-height: 1.35;
+}
+
+html[data-btu-theme="dark"] .btu-pop-link-desc {
+  color: #a3b3c6;
+}
+
+.btu-pop-apps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+}
+
+html[data-btu-theme="dark"] .btu-pop-apps {
+  border-top-color: #24324a;
+}
+
+.btu-pop-app-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 7px 10px !important;
+  border-radius: 7px !important;
+  border: 1px solid #cbd5e1 !important;
+  background: #ffffff !important;
+  color: #0f172a !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+html[data-btu-theme="dark"] .btu-pop-app-btn {
+  border-color: #334563 !important;
+  background: #1a2438 !important;
+  color: #f1f5f9 !important;
+}
+
+.btu-pop-app-btn:hover {
+  border-color: #0066b3 !important;
+  color: #00579e !important;
+}
+
+.btu-pop-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btu-pop-group-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  margin-bottom: 5px;
+}
+
+html[data-btu-theme="dark"] .btu-pop-group-label {
+  color: #a3b3c6;
+}
+
+.btu-pop-seg {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+html[data-btu-theme="dark"] .btu-pop-seg {
+  border-color: #24324a;
+  background: #162033;
+}
+
+.btu-pop-seg-btn {
+  width: 100% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 6px 8px !important;
+  border: none !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: #475569 !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+
+html[data-btu-theme="dark"] .btu-pop-seg-btn {
+  color: #cbd5e1 !important;
+}
+
+.btu-pop-seg-btn.is-active {
+  background: #002e54 !important;
+  color: #ffffff !important;
+}
+
+html[data-btu-theme="dark"] .btu-pop-seg-btn.is-active {
+  background: #3b9eff !important;
+  color: #071220 !important;
+}
+
+.btu-pop-toggle-row {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 9px 12px !important;
+  border-radius: 8px !important;
+  border: 1px solid #e2e8f0 !important;
+  background: #f8fafc !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+
+html[data-btu-theme="dark"] .btu-pop-toggle-row {
+  border-color: #24324a !important;
+  background: #162033 !important;
+}
+
+.btu-pop-toggle-row input[type="checkbox"] {
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+  width: 16px !important;
+  height: 16px !important;
+  accent-color: #0066b3 !important;
+  cursor: pointer !important;
+}
+
+.btu-pop-foot {
+  padding: 9px 14px;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 11px;
+  color: #64748b;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+html[data-btu-theme="dark"] .btu-pop-foot {
+  border-top-color: #24324a;
+  background: #162033;
+  color: #a3b3c6;
+}
+
+.btu-pop-foot-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btu-pop-foot-links a {
+  color: #00579e !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+html[data-btu-theme="dark"] .btu-pop-foot-links a {
+  color: #7cc4ff !important;
+}
+
+.btu-pop-foot-links a:hover {
+  text-decoration: underline !important;
+}
+
+@media print {
+  .btu-fab-wrap {
+    display: none !important;
+  }
+}

@@ -1,5 +1,5 @@
-/* ==========================================================================
-   BTU QISPOS Enhancer v2.0 — Clean Modern App Shell & Exam Tree UI
+﻿/* ==========================================================================
+   BTU QISPOS Enhancer v2.0 â€” Clean Modern App Shell & Exam Tree UI
    Scoped exclusively to html[data-btu-enhanced="true"] on /qispos11/*
    100% local, zero remote resources, WCAG AA+ contrast.
    ========================================================================== */
@@ -89,9 +89,9 @@ html[data-btu-enhanced="true"][data-btu-theme="dark"] {
 
   --btu-text: #f1f5f9;
   --btu-text-secondary: #cbd5e1;
-  --btu-text-muted: #94a3b8;
-  --btu-link: #6cb8ff;
-  --btu-link-hover: #a5d3ff;
+  --btu-text-muted: #a3b3c6;
+  --btu-link: #7cc4ff;
+  --btu-link-hover: #bae0ff;
 
   --btu-table-header-bg: #172236;
   --btu-table-header-text: #e2e8f0;
@@ -141,6 +141,36 @@ html[data-btu-enhanced="true"] a {
 html[data-btu-enhanced="true"] a:hover {
   color: var(--btu-link-hover);
   text-decoration: underline;
+}
+
+/* Guarantee WCAG AA+ link contrast inside content areas (overrides QISDesign #003c62 rules) */
+html[data-btu-enhanced="true"][data-btu-theme="dark"] .divcontent a:not(.btu-card):not(.btu-utility-chip):not(.auflistung):not(.visited):not(.btu-tree-register):not(.btu-tree-cancel):not(.submit) {
+  color: var(--btu-link) !important;
+}
+
+html[data-btu-enhanced="true"][data-btu-theme="dark"] .divcontent a:not(.btu-card):not(.btu-utility-chip):not(.auflistung):not(.visited):not(.btu-tree-register):not(.btu-tree-cancel):not(.submit):hover,
+html[data-btu-enhanced="true"][data-btu-theme="dark"] .divcontent a:not(.btu-card):not(.btu-utility-chip):not(.auflistung):not(.visited):not(.btu-tree-register):not(.btu-tree-cancel):not(.submit):focus {
+  color: var(--btu-link-hover) !important;
+}
+
+html[data-btu-enhanced="true"][data-btu-theme="dark"] .divcontent p,
+html[data-btu-enhanced="true"][data-btu-theme="dark"] .divcontent li,
+html[data-btu-enhanced="true"][data-btu-theme="dark"] .divcontent dt,
+html[data-btu-enhanced="true"][data-btu-theme="dark"] .divcontent dd,
+html[data-btu-enhanced="true"][data-btu-theme="dark"] .divcontent span:not(.btu-tag):not(.btu-cat-count):not(.btu-inline-loading) {
+  color: inherit;
+}
+
+html[data-btu-enhanced="true"][data-btu-theme="dark"] .divcontent font[color="#000000"],
+html[data-btu-enhanced="true"][data-btu-theme="dark"] .divcontent font[color="black"],
+html[data-btu-enhanced="true"][data-btu-theme="dark"] .divcontent font[color="#003c62"],
+html[data-btu-enhanced="true"][data-btu-theme="dark"] .divcontent font[color="#006ab2"] {
+  color: var(--btu-text) !important;
+}
+
+/* Fix dark mode invisible black-on-dark images/icons inside forms & help */
+html[data-btu-enhanced="true"][data-btu-theme="dark"] .btu-table-count {
+  color: var(--btu-text-secondary) !important;
 }
 
 html[data-btu-enhanced="true"] a:focus-visible,
@@ -1142,7 +1172,7 @@ html[data-btu-enhanced="true"] .btu-tree-root li.btu-tree-folder > a:first-of-ty
 }
 
 html[data-btu-enhanced="true"] .btu-tree-root li.btu-tree-collapsed-cat > a:first-of-type::after {
-  content: "▸";
+  content: "â–¸";
   font-size: 11px;
   color: var(--btu-text-muted);
   margin-left: 4px;
@@ -1763,65 +1793,3 @@ html[data-btu-enhanced="true"] .btu-ext-credit a:hover {
   text-decoration: underline;
 }
 
-/* ---------- Responsive Layout ---------- */
-
-@media (max-width: 860px) {
-  html[data-btu-enhanced="true"] body {
-    padding: 0 10px 24px !important;
-  }
-
-  html[data-btu-enhanced="true"] .divcontent {
-    flex-direction: column !important;
-  }
-
-  html[data-btu-enhanced="true"] #makronavigation {
-    width: 100% !important;
-    min-width: 0 !important;
-    flex: 1 1 auto !important;
-  }
-
-  html[data-btu-enhanced="true"] .content_max_portal_qis,
-  html[data-btu-enhanced="true"] .content_max,
-  html[data-btu-enhanced="true"] .content {
-    width: 100% !important;
-    padding: 18px 16px !important;
-  }
-
-  html[data-btu-enhanced="true"] .btu-card-grid,
-  html[data-btu-enhanced="true"] .mikronavi_list ul.liste {
-    grid-template-columns: 1fr !important;
-  }
-}
-
-/* ---------- Print Mode Safety ---------- */
-
-@media print {
-  html[data-btu-enhanced="true"] body {
-    background: #ffffff !important;
-    color: #000000 !important;
-    padding: 0 !important;
-  }
-
-  html[data-btu-enhanced="true"] .btu-ctrl-btn,
-  html[data-btu-enhanced="true"] .btu-session-pill,
-  html[data-btu-enhanced="true"] .btu-table-toolbar,
-  html[data-btu-enhanced="true"] .btu-banner-close,
-  html[data-btu-enhanced="true"] #makronavigation,
-  html[data-btu-enhanced="true"] .divlinks,
-  html[data-btu-enhanced="true"] .divloginstatus {
-    display: none !important;
-  }
-
-  html[data-btu-enhanced="true"] .content_max_portal_qis,
-  html[data-btu-enhanced="true"] .content_max,
-  html[data-btu-enhanced="true"] .content {
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-  }
-
-  html[data-btu-enhanced="true"] .btu-table-scroll {
-    overflow: visible !important;
-    border: none !important;
-  }
-}
