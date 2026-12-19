@@ -657,7 +657,7 @@
       credit.className = 'btu-ext-credit btu-injected';
 
       const by = document.createElement('span');
-      by.textContent = 'BTU Portal Enhancer v3.6.0 · by Shazim Ali Mughal';
+      by.textContent = 'BTU Portal Enhancer v3.7.0 · by Shazim Ali Mughal';
 
       const sep1 = document.createElement('span');
       sep1.textContent = '·';
@@ -1516,7 +1516,7 @@
     if (info.credits) {
       const c = document.createElement('span');
       c.className = 'btu-mod-badge btu-mod-badge--credits';
-      c.textContent = `Credits: ${info.credits}`;
+      c.textContent = `${LANG === 'de' ? 'LP' : 'Credits'}: ${info.credits}`;
       row.appendChild(c);
     }
 
@@ -1524,7 +1524,12 @@
       const p = document.createElement('span');
       p.className = `btu-mod-badge ${info.prereq.hasPrereq ? 'btu-mod-badge--prereq-yes' : 'btu-mod-badge--prereq-no'
         }`;
-      p.textContent = `Mandatory Prerequisites: ${info.prereq.label}`;
+      const pStatus = info.prereq.hasPrereq
+        ? `${LANG === 'de' ? 'JA' : 'YES'}-${info.prereq.count}`
+        : LANG === 'de' ? 'NEIN' : 'NO';
+      p.textContent = `${
+        LANG === 'de' ? 'Verbindliche Voraussetzungen' : 'Mandatory Prerequisites'
+      }: ${pStatus}`;
       if (info.prereq.hasPrereq && info.prereq.raw) {
         p.title = info.prereq.raw;
       }
@@ -1534,7 +1539,7 @@
     if (info.exam) {
       const ex = document.createElement('span');
       ex.className = 'btu-mod-badge btu-mod-badge--exam';
-      ex.textContent = `Exam: ${info.exam}`;
+      ex.textContent = `${LANG === 'de' ? 'Prüfung' : 'Exam'}: ${info.exam}`;
       row.appendChild(ex);
     }
   }
@@ -1593,7 +1598,7 @@
     spin.setAttribute('aria-hidden', 'true');
     b.appendChild(spin);
     const txt = document.createElement('span');
-    txt.textContent = 'Loading module details…';
+    txt.textContent = LANG === 'de' ? 'Lade Moduldetails…' : 'Loading module details…';
     b.appendChild(txt);
     row.appendChild(b);
     const nestedUl = li.querySelector(':scope > ul');
@@ -1982,8 +1987,12 @@
     sp.className = 'btu-spinner';
     const msg = document.createElement('span');
     msg.textContent = isExamsInfo
-      ? 'Loading your registered module exams…'
-      : 'Loading your grade overview…';
+      ? LANG === 'de'
+        ? 'Lade angemeldete Modulprüfungen…'
+        : 'Loading your registered module exams…'
+      : LANG === 'de'
+        ? 'Lade Notenübersicht…'
+        : 'Loading your grade overview…';
     statusText.appendChild(sp);
     statusText.appendChild(msg);
     statusBox.appendChild(statusText);
@@ -1995,7 +2004,13 @@
     openLink.className = 'btu-expand-btn';
     openLink.style.textDecoration = 'none';
     openLink.hidden = true;
-    openLink.textContent = isExamsInfo ? 'Open full table →' : 'Open grade overview →';
+    openLink.textContent = isExamsInfo
+      ? LANG === 'de'
+        ? 'Vollständige Tabelle öffnen →'
+        : 'Open full table →'
+      : LANG === 'de'
+        ? 'Notenübersicht öffnen →'
+        : 'Open grade overview →';
     actionsWrap.appendChild(openLink);
     statusBox.appendChild(actionsWrap);
 
@@ -2077,7 +2092,11 @@
             pdfBtn.target = '_blank';
             pdfBtn.rel = 'noopener noreferrer';
             const label = (pl.textContent || '').replace(/\s+/g, ' ').trim();
-            pdfBtn.textContent = label ? `PDF: ${label}` : 'Download PDF ↗';
+            pdfBtn.textContent = label
+              ? `PDF: ${label}`
+              : LANG === 'de'
+                ? 'PDF herunterladen ↗'
+                : 'Download PDF ↗';
             actionsWrap.insertBefore(pdfBtn, openLink);
           }
         }
@@ -2098,7 +2117,8 @@
 
         statusBox.insertAdjacentElement('afterend', inlineWrap);
         sp.remove();
-        msg.textContent = 'Loaded automatically below.';
+        msg.textContent =
+          LANG === 'de' ? 'Automatisch unten geladen.' : 'Loaded automatically below.';
 
         // Apply clean table styling + local search bar to the newly injected tables
         enhanceDataTables();
@@ -2669,12 +2689,18 @@
       }
 
       if (data.prereq && data.prereq.hasPrereq) {
-        addField('Mandatory Prerequisites', data.prereq.raw);
+        addField(
+          LANG === 'de' ? 'Verbindliche Voraussetzungen' : 'Mandatory Prerequisites',
+          data.prereq.raw
+        );
       }
-      addField('Language', data.language);
-      addField('Frequency', data.frequency);
-      addField('Responsible Staff', data.staff);
-      addField('Learning Outcome', data.outcome ? `${data.outcome}${data.outcome.length >= 320 ? '…' : ''}` : '');
+      addField(LANG === 'de' ? 'Sprache' : 'Language', data.language);
+      addField(LANG === 'de' ? 'Turnus' : 'Frequency', data.frequency);
+      addField(LANG === 'de' ? 'Verantwortlich' : 'Responsible Staff', data.staff);
+      addField(
+        LANG === 'de' ? 'Lernergebnisse' : 'Learning Outcome',
+        data.outcome ? `${data.outcome}${data.outcome.length >= 320 ? '…' : ''}` : ''
+      );
 
       preview.appendChild(body);
 
@@ -2684,7 +2710,8 @@
       a.href = href;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
-      a.textContent = 'Open full module page ↗';
+      a.textContent =
+        LANG === 'de' ? 'Vollständige Modulseite öffnen ↗' : 'Open full module page ↗';
       foot.appendChild(a);
       preview.appendChild(foot);
     }
@@ -2939,7 +2966,7 @@
     credit.className = 'btu-ext-credit btu-injected';
 
     const by = document.createElement('span');
-    by.textContent = 'BTU Portal Enhancer v3.6.0 · by Shazim Ali Mughal';
+    by.textContent = 'BTU Portal Enhancer v3.7.0 · by Shazim Ali Mughal';
 
     const sep = document.createElement('span');
     sep.textContent = '·';

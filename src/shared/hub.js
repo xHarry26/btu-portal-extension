@@ -8,6 +8,63 @@
 
   if (document.querySelector('.btu-fab-wrap')) return;
 
+  function detectHubLang() {
+    const langLink = document.querySelector(
+      'a[href*="state=user"][href*="type=5"][href*="language="]'
+    );
+    if (langLink) {
+      const h = langLink.getAttribute('href') || '';
+      if (h.includes('language=de')) return 'en';
+      if (h.includes('language=en')) return 'de';
+    }
+    const htmlLang = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+    return htmlLang.startsWith('en') ? 'en' : 'de';
+  }
+
+  const HUB_LANG = detectHubLang();
+  const HT =
+    HUB_LANG === 'de'
+      ? {
+          sub: 'Links, Einstellungen & Feedback · v3.7.0',
+          closeAria: 'BTU Hub schließen',
+          tabLinks: 'BTU Links',
+          tabSettings: 'Einstellungen',
+          androidApp: 'Android App',
+          iosApp: 'iOS App',
+          enableUi: 'Erweiterte UI aktivieren',
+          appearance: 'QISPOS Design',
+          light: 'Hell',
+          dark: 'Dunkel',
+          system: 'System',
+          density: 'Tabellendichte',
+          comfortable: 'Komfortabel',
+          compact: 'Kompakt',
+          searchBar: 'Lokale Suchleiste',
+          sessionTimer: 'Sitzungs-Timer',
+          by: 'Entwickelt von Shazim Ali Mughal',
+          feedback: 'Feature-Wunsch / Bug'
+        }
+      : {
+          sub: 'Links, settings & feedback · v3.7.0',
+          closeAria: 'Close BTU Hub',
+          tabLinks: 'BTU Links',
+          tabSettings: 'Settings',
+          androidApp: 'Android App',
+          iosApp: 'iOS App',
+          enableUi: 'Enable Enhanced UI',
+          appearance: 'QISPOS Appearance',
+          light: 'Light',
+          dark: 'Dark',
+          system: 'System',
+          density: 'Table Density',
+          comfortable: 'Comfortable',
+          compact: 'Compact',
+          searchBar: 'Local search bar',
+          sessionTimer: 'Session idle timer',
+          by: 'Developed by Shazim Ali Mughal',
+          feedback: 'Feature request / Bug'
+        };
+
   const BTU_IMPORTANT_LINKS = [
     {
       title: 'Exam Portal',
@@ -103,14 +160,14 @@
   const strong = document.createElement('strong');
   strong.textContent = 'BTU Hub';
   const sub = document.createElement('span');
-  sub.textContent = 'Links, settings & feedback · v3.6.0';
+  sub.textContent = HT.sub;
   titleWrap.appendChild(strong);
   titleWrap.appendChild(sub);
 
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
   closeBtn.className = 'btu-pop-close';
-  closeBtn.setAttribute('aria-label', 'Close BTU Hub');
+  closeBtn.setAttribute('aria-label', HT.closeAria);
   closeBtn.textContent = '×';
 
   head.appendChild(titleWrap);
@@ -125,12 +182,12 @@
   const linksTab = document.createElement('button');
   linksTab.type = 'button';
   linksTab.className = 'btu-pop-tab is-active';
-  linksTab.textContent = 'BTU Links';
+  linksTab.textContent = HT.tabLinks;
 
   const settingsTab = document.createElement('button');
   settingsTab.type = 'button';
   settingsTab.className = 'btu-pop-tab';
-  settingsTab.textContent = 'Settings';
+  settingsTab.textContent = HT.tabSettings;
 
   tabRow.appendChild(linksTab);
   tabRow.appendChild(settingsTab);
@@ -282,26 +339,26 @@
     return { el: g, buttons };
   }
 
-  const enabledRow = makeToggleRow('Enable Enhanced UI', 'enabled');
+  const enabledRow = makeToggleRow(HT.enableUi, 'enabled');
   const themeGroup = makeSegGroup(
-    'QISPOS Appearance',
+    HT.appearance,
     [
-      { label: 'Light', value: 'light' },
-      { label: 'Dark', value: 'dark' },
-      { label: 'System', value: 'system' }
+      { label: HT.light, value: 'light' },
+      { label: HT.dark, value: 'dark' },
+      { label: HT.system, value: 'system' }
     ],
     'theme'
   );
   const densityGroup = makeSegGroup(
-    'Table Density',
+    HT.density,
     [
-      { label: 'Comfortable', value: 'comfortable' },
-      { label: 'Compact', value: 'compact' }
+      { label: HT.comfortable, value: 'comfortable' },
+      { label: HT.compact, value: 'compact' }
     ],
     'density'
   );
-  const searchRow = makeToggleRow('Local search bar', 'showTableSearch');
-  const timerRow = makeToggleRow('Session idle timer', 'showSessionTimer');
+  const searchRow = makeToggleRow(HT.searchBar, 'showTableSearch');
+  const timerRow = makeToggleRow(HT.sessionTimer, 'showSessionTimer');
 
   settingsList.appendChild(enabledRow.el);
   settingsList.appendChild(themeGroup.el);
@@ -350,7 +407,7 @@
   const foot = document.createElement('div');
   foot.className = 'btu-pop-foot';
   const footBy = document.createElement('span');
-  footBy.textContent = 'Developed by Shazim Ali Mughal';
+  footBy.textContent = HT.by;
   const footLinks = document.createElement('div');
   footLinks.className = 'btu-pop-foot-links';
 
@@ -358,7 +415,7 @@
   fbLink.href = 'https://github.com/xHarry26/btu-portal-extension/issues';
   fbLink.target = '_blank';
   fbLink.rel = 'noopener noreferrer';
-  fbLink.textContent = 'Feature request / Bug';
+  fbLink.textContent = HT.feedback;
 
   const mailLink = document.createElement('a');
   mailLink.href = 'mailto:ShazimAli.Mughal@b-tu.de';
