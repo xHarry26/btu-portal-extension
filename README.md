@@ -2,8 +2,8 @@
 
 A lightweight, **privacy-first**, dependency-free Manifest V3 Chrome extension that gives the **BTU Cottbus-Senftenberg QISPOS** student portal (`https://www.b-tu.de/qispos11/*`) a clean modern UI.
 
-**Developed by:** [xHarry26](https://github.com/xHarry26)  
-**Updates, bugs & feature requests:** [Open an Issue on GitHub](https://github.com/xHarry26/btu-portal-entension/issues)
+**Developed by:** Shazim Ali Mughal ([xHarry26](https://github.com/xHarry26))  
+**Updates, bugs & feature requests:** [Open an Issue on GitHub](https://github.com/xHarry26/btu-portal-extension/issues)
 
 ## Features (v2.3.0)
 - **Unified Modern App Shell:** Fuses the legacy stacked bars into a sleek header with BTU Navy status bar, brand mark, underline tabs, and a static non-overlapping footer.
@@ -28,5 +28,5 @@ A lightweight, **privacy-first**, dependency-free Manifest V3 Chrome extension t
 ## Installation (Load Unpacked)
 1. Open Chrome and navigate to `chrome://extensions`.
 2. Turn on **Developer mode** (top-right switch).
-3. Click **Load unpacked** and select this repository folder (`btu-portal-entension`).
+3. Click **Load unpacked** and select this repository folder (`btu-portal-extension`).
 4. Open or refresh the BTU QISPOS portal after signing in via CAS.

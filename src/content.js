@@ -1276,14 +1276,14 @@
     credit.className = 'btu-ext-credit btu-injected';
 
     const by = document.createElement('span');
-    by.textContent = 'BTU QISPOS Enhancer v2.3.0 · by xHarry26';
+    by.textContent = 'BTU QISPOS Enhancer v2.3.0 · by Shazim Ali Mughal';
 
     const sep = document.createElement('span');
     sep.textContent = '·';
     sep.setAttribute('aria-hidden', 'true');
 
     const feedback = document.createElement('a');
-    feedback.href = 'https://github.com/xHarry26/btu-portal-entension/issues';
+    feedback.href = 'https://github.com/xHarry26/btu-portal-extension/issues';
     feedback.target = '_blank';
     feedback.rel = 'noopener noreferrer';
     feedback.textContent = LANG === 'de' ? 'Feedback / Feature-Wunsch' : 'Feedback / Feature request';
