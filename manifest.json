@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BTU Portal Enhancer",
-  "version": "3.2.0",
+  "version": "3.6.0",
   "description": "Modern UI redesign for BTU Cottbus-Senftenberg QISPOS 11 + floating BTU Hub popover on myBTU. CAS login excluded.",
   "permissions": [
     "storage"

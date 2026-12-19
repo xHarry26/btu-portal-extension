@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    BTU QISPOS Enhancer v2.0 â€” Clean Modern App Shell & Exam Tree UI
    Scoped exclusively to html[data-btu-enhanced="true"] on /qispos11/*
    100% local, zero remote resources, WCAG AA+ contrast.
@@ -53,9 +53,9 @@ html[data-btu-enhanced="true"] {
   --btu-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
   --btu-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
   --btu-shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
-  --btu-radius-sm: 6px;
-  --btu-radius-md: 10px;
-  --btu-radius-lg: 14px;
+  --btu-radius-sm: 3px;
+  --btu-radius-md: 5px;
+  --btu-radius-lg: 7px;
 
   --btu-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Open Sans", Roboto, Helvetica, Arial, sans-serif;
   --btu-table-cell-py: 10px;
@@ -65,15 +65,15 @@ html[data-btu-enhanced="true"] {
 }
 
 html[data-btu-enhanced="true"][data-btu-theme="dark"] {
-  --btu-bg: #0b1120;
-  --btu-surface: #111827;
-  --btu-surface-subtle: #162033;
-  --btu-surface-hover: #1e2b45;
-  --btu-border: #24324a;
-  --btu-border-strong: #334563;
+  --btu-bg: #06090f;
+  --btu-surface: #0d131f;
+  --btu-surface-subtle: #121a29;
+  --btu-surface-hover: #182336;
+  --btu-border: #1e293b;
+  --btu-border-strong: #2d3e56;
 
-  --btu-navy: #091629;
-  --btu-navy-deep: #060f1d;
+  --btu-navy: #070e1a;
+  --btu-navy-deep: #040912;
   --btu-blue: #3b9eff;
   --btu-blue-hover: #67b4ff;
   --btu-blue-soft: rgba(59, 158, 255, 0.14);
@@ -1165,9 +1165,14 @@ html[data-btu-enhanced="true"] .btu-tree-root li.btu-tree-folder > a:first-of-ty
   text-decoration: none !important;
 }
 
-html[data-btu-enhanced="true"] .btu-tree-root li.btu-tree-folder > a:first-of-type:hover {
+html[data-btu-enhanced="true"] .btu-tree-root li.btu-tree-folder > a:first-of-type:hover,
+html[data-btu-enhanced="true"] .btu-tree-root li.btu-tree-folder > a:first-of-type:focus,
+html[data-btu-enhanced="true"] .btu-tree-root li.btu-tree-folder > a:first-of-type:active,
+html[data-btu-enhanced="true"] .btu-tree-root li.btu-tree-leaf > a:first-of-type:hover,
+html[data-btu-enhanced="true"] .btu-tree-root li.btu-tree-leaf > a:first-of-type:focus,
+html[data-btu-enhanced="true"] .btu-tree-root li.btu-tree-leaf > a:first-of-type:active {
   background: var(--btu-surface-hover) !important;
-  color: var(--btu-blue) !important;
+  color: var(--btu-link-hover) !important;
   text-decoration: none !important;
 }
 
@@ -1522,6 +1527,14 @@ html[data-btu-enhanced="true"] .btu-table-search-input {
   line-height: 1.3 !important;
 }
 
+/* Hide browser's native clear 'x' so it never overlaps our custom clear button */
+html[data-btu-enhanced="true"] .btu-table-search-input::-webkit-search-cancel-button,
+html[data-btu-enhanced="true"] .btu-table-search-input::-webkit-search-decoration {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  display: none !important;
+}
+
 html[data-btu-enhanced="true"] .btu-table-search-clear {
   position: absolute;
   right: 6px;
@@ -1793,3 +1806,187 @@ html[data-btu-enhanced="true"] .btu-ext-credit a:hover {
   text-decoration: underline;
 }
 
+
+/* ==========================================================================
+   INLINE MODULE INFO BADGES (Credits · Mandatory Prerequisites · Examination)
+   ========================================================================== */
+
+html[data-btu-enhanced="true"] .btu-mod-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding-left: 24px;
+}
+
+html[data-btu-enhanced="true"] .btu-mod-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  border: 1px solid var(--btu-border);
+  background: var(--btu-surface);
+  color: var(--btu-text-secondary);
+}
+
+html[data-btu-enhanced="true"] .btu-mod-badge--credits {
+  background: var(--btu-blue-soft);
+  border-color: var(--btu-blue-border);
+  color: var(--btu-link-hover);
+}
+
+html[data-btu-enhanced="true"] .btu-mod-badge--prereq-no {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
+html[data-btu-enhanced="true"][data-btu-theme="dark"] .btu-mod-badge--prereq-no {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.36);
+  color: #6ee7b7;
+}
+
+html[data-btu-enhanced="true"] .btu-mod-badge--prereq-yes {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+  cursor: help;
+}
+
+html[data-btu-enhanced="true"][data-btu-theme="dark"] .btu-mod-badge--prereq-yes {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.36);
+  color: #fde68a;
+}
+
+html[data-btu-enhanced="true"] .btu-mod-badge--exam {
+  background: var(--btu-surface);
+  border-color: var(--btu-border-strong);
+  color: var(--btu-text);
+}
+
+html[data-btu-enhanced="true"] .btu-mod-badge--loading {
+  opacity: 0.65;
+  font-style: italic;
+}
+
+/* Spinner animation for module details loader */
+@keyframes btu-spin {
+  to { transform: rotate(360deg); }
+}
+
+html[data-btu-enhanced="true"] .btu-spinner {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--btu-border-strong);
+  border-top-color: var(--btu-blue);
+  border-radius: 50%;
+  animation: btu-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   MODULE (i) HOVER PREVIEW POPUP
+   ========================================================================== */
+
+html[data-btu-enhanced="true"] .btu-info-preview {
+  position: fixed;
+  z-index: 99995;
+  width: 390px;
+  max-width: calc(100vw - 24px);
+  max-height: min(440px, calc(100vh - 24px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 6px;
+  border: 1px solid var(--btu-border-strong);
+  background: var(--btu-surface);
+  color: var(--btu-text);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.24);
+  overflow: hidden;
+  font-family: var(--btu-font);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+html[data-btu-enhanced="true"][data-btu-theme="dark"] .btu-info-preview {
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.6);
+}
+
+html[data-btu-enhanced="true"] .btu-info-preview[hidden] {
+  display: none !important;
+}
+
+html[data-btu-enhanced="true"] .btu-ip-head {
+  padding: 10px 13px;
+  background: var(--btu-navy);
+  color: #ffffff;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+html[data-btu-enhanced="true"] .btu-ip-title {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+html[data-btu-enhanced="true"] .btu-ip-body {
+  padding: 11px 13px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+html[data-btu-enhanced="true"] .btu-ip-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+html[data-btu-enhanced="true"] .btu-ip-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+html[data-btu-enhanced="true"] .btu-ip-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--btu-text-muted);
+}
+
+html[data-btu-enhanced="true"] .btu-ip-val {
+  font-size: 12.5px;
+  color: var(--btu-text-secondary);
+}
+
+html[data-btu-enhanced="true"] .btu-ip-foot {
+  padding: 8px 13px;
+  border-top: 1px solid var(--btu-border);
+  background: var(--btu-surface-subtle);
+  display: flex;
+  justify-content: flex-end;
+}
+
+html[data-btu-enhanced="true"] .btu-ip-foot a {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--btu-link) !important;
+  text-decoration: none !important;
+}
+
+html[data-btu-enhanced="true"] .btu-ip-foot a:hover {
+  text-decoration: underline !important;
+}

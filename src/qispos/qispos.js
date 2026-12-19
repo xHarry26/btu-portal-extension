@@ -1,5 +1,5 @@
-﻿/*
- * BTU QISPOS Enhancer v2.0 â€” Privacy-First UI & UX Enhancements (document_idle)
+/*
+ * BTU QISPOS Enhancer v2.0 — Privacy-First UI & UX Enhancements (document_idle)
  *
  * Security & Privacy Invariants:
  *  - Zero network calls (no remote requests, assets, analytics, or telemetry).
@@ -110,7 +110,7 @@
       const arrow = document.createElement('span');
       arrow.className = 'btu-link-card-arrow';
       arrow.setAttribute('aria-hidden', 'true');
-      arrow.textContent = 'â†—';
+      arrow.textContent = '↗';
       title.appendChild(titleText);
       title.appendChild(arrow);
 
@@ -149,7 +149,7 @@
       btn.href = app.href;
       btn.target = '_blank';
       btn.rel = 'noopener noreferrer';
-      btn.textContent = `${app.label} â†—`;
+      btn.textContent = `${app.label} ↗`;
       appActions.appendChild(btn);
     }
 
@@ -191,7 +191,7 @@
     const strong = document.createElement('strong');
     strong.textContent = 'BTU Hub';
     const sub = document.createElement('span');
-    sub.textContent = 'Links, settings & feedback Â· v3.0.0';
+    sub.textContent = 'Links, settings & feedback · v3.6.0';
     titleWrap.appendChild(strong);
     titleWrap.appendChild(sub);
 
@@ -199,7 +199,7 @@
     closeBtn.type = 'button';
     closeBtn.className = 'btu-pop-close';
     closeBtn.setAttribute('aria-label', 'Close BTU Hub');
-    closeBtn.textContent = 'Ã—';
+    closeBtn.textContent = '×';
 
     head.appendChild(titleWrap);
     head.appendChild(closeBtn);
@@ -246,7 +246,7 @@
       const tn = document.createElement('span');
       tn.textContent = item.title;
       const arr = document.createElement('span');
-      arr.textContent = 'â†—';
+      arr.textContent = '↗';
       arr.setAttribute('aria-hidden', 'true');
       t.appendChild(tn);
       t.appendChild(arr);
@@ -269,7 +269,7 @@
       ab.href = app.href;
       ab.target = '_blank';
       ab.rel = 'noopener noreferrer';
-      ab.textContent = `${app.label} â†—`;
+      ab.textContent = `${app.label} ↗`;
       appsRow.appendChild(ab);
     }
     linksPanel.appendChild(appsRow);
@@ -550,7 +550,7 @@
           current: true
         },
         {
-          label: myLang === 'de' ? 'QISPOS PrÃ¼fungen & Noten' : 'QISPOS Exams & Grades',
+          label: myLang === 'de' ? 'QISPOS Prüfungen & Noten' : 'QISPOS Exams & Grades',
           href: '/qispos11/rds?state=user&type=0&category=menu.browse&breadCrumbSource=&startpage=portal.vm&chco=y',
           current: false
         },
@@ -560,7 +560,7 @@
           current: false
         },
         {
-          label: myLang === 'de' ? 'AntrÃ¤ge' : 'Requests',
+          label: myLang === 'de' ? 'Anträge' : 'Requests',
           href: '/myBTU/pages/cm/stu/onlineRequest/start.xhtml?_flowId=onlineRequestMenu-flow&navigationPosition=userinformation%2ConlineRequests',
           current: false
         }
@@ -588,14 +588,14 @@
           makeSvg(
             isDark
               ? [
-                  'M12 3v2',
-                  'M12 19v2',
-                  'M4.93 4.93l1.41 1.41',
-                  'M17.66 17.66l1.41 1.41',
-                  'M3 12h2',
-                  'M19 12h2',
-                  'M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8z'
-                ]
+                'M12 3v2',
+                'M12 19v2',
+                'M4.93 4.93l1.41 1.41',
+                'M17.66 17.66l1.41 1.41',
+                'M3 12h2',
+                'M19 12h2',
+                'M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8z'
+              ]
               : 'M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z'
           )
         );
@@ -657,10 +657,10 @@
       credit.className = 'btu-ext-credit btu-injected';
 
       const by = document.createElement('span');
-      by.textContent = 'BTU Portal Enhancer v3.0.0 Â· by Shazim Ali Mughal';
+      by.textContent = 'BTU Portal Enhancer v3.6.0 · by Shazim Ali Mughal';
 
       const sep1 = document.createElement('span');
-      sep1.textContent = 'Â·';
+      sep1.textContent = '·';
       sep1.setAttribute('aria-hidden', 'true');
 
       const fb = document.createElement('a');
@@ -670,7 +670,7 @@
       fb.textContent = myLang === 'de' ? 'Feedback / Feature-Wunsch' : 'Feedback / Feature request';
 
       const sep2 = document.createElement('span');
-      sep2.textContent = 'Â·';
+      sep2.textContent = '·';
       sep2.setAttribute('aria-hidden', 'true');
 
       const mail = document.createElement('a');
@@ -698,7 +698,7 @@
     normalizeMixedHeadings();
     addMyBtuLinksHub();
     addMyBtuFooterCredit();
-      return;
+    return;
   }
 
   const portalRoot =
@@ -727,7 +727,7 @@
 
   const COPY = {
     de: {
-      brandSub: 'Studierendenportal Â· QISPOS',
+      brandSub: 'Studierendenportal · QISPOS',
       sidebarTitle: 'Navigation',
       switchToOther: 'English',
       darkMode: 'Dunkel',
@@ -736,37 +736,37 @@
       sessionLabel: 'Sitzung',
       sessionExpired: 'Sitzung evtl. abgelaufen',
       sessionTitle:
-        'Lokale SchÃ¤tzung der verbleibenden QISPOS-InaktivitÃ¤tszeit seit dem letzten Seitenaufruf.',
+        'Lokale Schätzung der verbleibenden QISPOS-Inaktivitätszeit seit dem letzten Seitenaufruf.',
       dashboardIntro:
         'Schnellzugriff auf die wichtigsten Bereiche Ihres BTU-Studierendenportals.',
       examsDesc:
-        'ModulprÃ¼fungen an- oder abmelden, angemeldete PrÃ¼fungen prÃ¼fen und NotenÃ¼bersicht einsehen.',
-      examsTags: ['An-/Abmeldung', 'Angemeldete PrÃ¼fungen', 'NotenÃ¼bersicht', 'Auflagenmodule'],
+        'Modulprüfungen an- oder abmelden, angemeldete Prüfungen prüfen und Notenübersicht einsehen.',
+      examsTags: ['An-/Abmeldung', 'Angemeldete Prüfungen', 'Notenübersicht', 'Auflagenmodule'],
       studyingDesc: 'Studienbescheinigungen verifizieren und allgemeine Studieninformationen.',
-      docsDesc: 'Offizielle HandbÃ¼cher und Anleitungen zum QISPOS-Portal.',
-      genericCardDesc: 'Bereich im BTU QISPOS-Portal Ã¶ffnen.',
+      docsDesc: 'Offizielle Handbücher und Anleitungen zum QISPOS-Portal.',
+      genericCardDesc: 'Bereich im BTU QISPOS-Portal öffnen.',
       subitemDescs: {
-        prfAnmStudent: 'FÃ¼r ModulprÃ¼fungen anmelden oder bestehende Anmeldungen zurÃ¼ckziehen.',
-        examsinfosStudent: 'Alle aktuell angemeldeten ModulprÃ¼fungen und Termine im Ãœberblick.',
-        notenspiegelStudent: 'Leistungsnachweise, bestandene Module und aktuelle NotenÃ¼bersicht.',
-        studentAuflage: 'Ãœbersicht Ã¼ber eventuell zugewiesene Auflagenmodule.',
-        verify: 'Echtheit ausgestellter Studienbescheinigungen online prÃ¼fen.'
+        prfAnmStudent: 'Für Modulprüfungen anmelden oder bestehende Anmeldungen zurückziehen.',
+        examsinfosStudent: 'Alle aktuell angemeldeten Modulprüfungen und Termine im Überblick.',
+        notenspiegelStudent: 'Leistungsnachweise, bestandene Module und aktuelle Notenübersicht.',
+        studentAuflage: 'Übersicht über eventuell zugewiesene Auflagenmodule.',
+        verify: 'Echtheit ausgestellter Studienbescheinigungen online prüfen.'
       },
-      tableSearchPlaceholder: 'Tabelle lokal durchsuchen (Modul, Nummer, Semester â€¦)',
-      treeSearchPlaceholder: 'PrÃ¼fungsbaum lokal filtern (Modulname oder Nummer â€¦)',
-      tableCount: (shown, total) => `${shown} von ${total} EintrÃ¤gen`,
+      tableSearchPlaceholder: 'Tabelle lokal durchsuchen (Modul, Nummer, Semester …)',
+      treeSearchPlaceholder: 'Prüfungsbaum lokal filtern (Modulname oder Nummer …)',
+      tableCount: (shown, total) => `${shown} von ${total} Einträgen`,
       treeCount: (shown, total) => `${shown} von ${total} Modulen`,
       allCategoriesTab: 'Alle',
       registeredOnly: 'Nur Angemeldete',
-      expandAllCats: (n) => `Alle ${n} Kategorien Ã¶ffnen`,
-      expandingCats: (done, total) => `Ã–ffne Kategorie ${done} / ${total} â€¦`,
-      allCatsOpen: 'Alle Kategorien geÃ¶ffnet',
-      loadingDetails: 'Lade Termine â€¦',
+      expandAllCats: (n) => `Alle ${n} Kategorien öffnen`,
+      expandingCats: (done, total) => `Öffne Kategorie ${done} / ${total} …`,
+      allCatsOpen: 'Alle Kategorien geöffnet',
+      loadingDetails: 'Lade Termine …',
       clearSearch: 'Suche leeren',
       dismissNotice: 'Hinweis ausblenden'
     },
     en: {
-      brandSub: 'Student Portal Â· QISPOS',
+      brandSub: 'Student Portal · QISPOS',
       sidebarTitle: 'Navigation',
       switchToOther: 'Deutsch',
       darkMode: 'Dark',
@@ -791,16 +791,16 @@
         studentAuflage: 'View assigned support or conditional requirement modules.',
         verify: 'Verify the authenticity of official BTU study certificates.'
       },
-      tableSearchPlaceholder: 'Filter table locally (module, code, termâ€¦)',
-      treeSearchPlaceholder: 'Filter exam tree locally (module name or codeâ€¦)',
+      tableSearchPlaceholder: 'Filter table locally (module, code, term…)',
+      treeSearchPlaceholder: 'Filter exam tree locally (module name or code…)',
       tableCount: (shown, total) => `${shown} of ${total} rows`,
       treeCount: (shown, total) => `${shown} of ${total} modules`,
       allCategoriesTab: 'All',
       registeredOnly: 'Registered only',
       expandAllCats: (n) => `Expand all ${n} categories`,
-      expandingCats: (done, total) => `Opening category ${done} / ${total}â€¦`,
+      expandingCats: (done, total) => `Opening category ${done} / ${total}…`,
       allCatsOpen: 'All categories open',
-      loadingDetails: 'Loading detailsâ€¦',
+      loadingDetails: 'Loading details…',
       clearSearch: 'Clear search',
       dismissNotice: 'Dismiss notice'
     }
@@ -956,7 +956,7 @@
       const myBtuLink = document.createElement('a');
       myBtuLink.className = 'btu-ctrl-btn btu-mybtu-link btu-injected';
       myBtuLink.href = '/myBTU/pages/cs/sys/portal/hisinoneStartPage.faces';
-      myBtuLink.textContent = 'myBTU â†—';
+      myBtuLink.textContent = 'myBTU ↗';
       myBtuLink.style.textDecoration = 'none';
       services.insertBefore(myBtuLink, services.firstChild);
     }
@@ -1035,7 +1035,7 @@
     closeBtn.className = 'btu-banner-close btu-injected';
     closeBtn.setAttribute('aria-label', T.dismissNotice);
     closeBtn.title = T.dismissNotice;
-    closeBtn.textContent = 'Ã—';
+    closeBtn.textContent = '×';
     closeBtn.addEventListener('click', () => {
       banner.classList.add('btu-banner-dismissed');
     });
@@ -1063,7 +1063,7 @@
     const arrow = document.createElement('span');
     arrow.className = 'btu-card-arrow';
     arrow.setAttribute('aria-hidden', 'true');
-    arrow.textContent = 'â†’';
+    arrow.textContent = '→';
 
     head.appendChild(iconWrap);
     head.appendChild(titleEl);
@@ -1218,6 +1218,508 @@
     }
   }
 
+  // ---------- Module Description Info Badges (Credits · Prereqs · Exam) ----------
+
+  const MODULE_CACHE_KEY = 'btuModuleInfoCacheV1';
+  const MODULE_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days (public course catalog data only)
+  const moduleInfoCache = new Map(); // Loaded from chrome.storage.local on startup
+  const modulePreviewCache = new Map(); // Full rich preview (in-memory only)
+  const moduleFetchQueue = [];
+  let activeModuleFetches = 0;
+  const MAX_MODULE_CONCURRENCY = 6;
+  let cacheSaveTimer = null;
+
+  function hasLocalStorageApi() {
+    try {
+      return Boolean(
+        typeof chrome !== 'undefined' &&
+        chrome.runtime &&
+        chrome.runtime.id &&
+        chrome.storage &&
+        chrome.storage.local
+      );
+    } catch {
+      return false;
+    }
+  }
+
+  function scheduleSaveModuleCache() {
+    if (!hasLocalStorageApi() || cacheSaveTimer) return;
+    cacheSaveTimer = window.setTimeout(() => {
+      cacheSaveTimer = null;
+      if (!hasLocalStorageApi()) return;
+      try {
+        const obj = {};
+        const now = Date.now();
+        for (const [k, v] of moduleInfoCache.entries()) {
+          if (v && v.credits !== undefined && now - (v.ts || 0) < MODULE_CACHE_TTL_MS) {
+            obj[k] = v;
+          }
+        }
+        chrome.storage.local.set({ [MODULE_CACHE_KEY]: obj });
+      } catch {
+        // Ignore invalidated extension context.
+      }
+    }, 600);
+  }
+
+  function loadModuleCache() {
+    return new Promise((resolve) => {
+      if (!hasLocalStorageApi()) return resolve();
+      try {
+        chrome.storage.local.get({ [MODULE_CACHE_KEY]: {} }, (res) => {
+          const data = (res && res[MODULE_CACHE_KEY]) || {};
+          const now = Date.now();
+          for (const [k, v] of Object.entries(data)) {
+            if (v && now - (v.ts || 0) < MODULE_CACHE_TTL_MS) {
+              moduleInfoCache.set(k, v);
+            }
+          }
+          resolve();
+        });
+      } catch {
+        resolve();
+      }
+    });
+  }
+
+  function isSameOriginBtuModuleUrl(rawHref) {
+    if (!rawHref) return false;
+    try {
+      const url = new URL(rawHref, window.location.origin);
+      if (url.origin !== 'https://www.b-tu.de') return false;
+      const p = url.pathname.toLowerCase();
+      if (p.startsWith('/cas/')) return false;
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function extractUrlFromAnchor(a) {
+    if (!a) return null;
+    const rawHref = (a.getAttribute('href') || '').trim();
+    if (rawHref && !rawHref.startsWith('#') && !/^javascript:/i.test(rawHref)) {
+      if (isSameOriginBtuModuleUrl(rawHref)) return rawHref;
+    }
+    const onclick = a.getAttribute('onclick') || '';
+    const m = onclick.match(/['"](https?:\/\/www\.b-tu\.de\/[^'"]+|\/[^'"]+)['"]/i);
+    if (m && isSameOriginBtuModuleUrl(m[1])) return m[1];
+    return null;
+  }
+
+  function extractModuleCode(li) {
+    if (!li) return null;
+    const primary = getOwnAnchor(li);
+    const label = ((primary ? primary.textContent : getOwnTextWithoutNestedLists(li)) || '').trim();
+    const m = label.match(/\b(\d{5})\b/);
+    return m ? m[1] : null;
+  }
+
+  function findModuleInfoLink(li) {
+    if (!li) return null;
+    const primary = getOwnAnchor(li);
+    const anchors = Array.from(li.querySelectorAll('a')).filter((a) => a.closest('li') === li);
+
+    // 1. Prefer explicit /modul/<id> link if already in DOM
+    for (const a of anchors) {
+      if (a === primary) continue;
+      const url = extractUrlFromAnchor(a);
+      if (url && /\/modul\/\d+/i.test(url)) return url;
+    }
+
+    // 2. Directly construct official BTU public module description URL from 5-digit module code
+    const code = extractModuleCode(li);
+    if (code) {
+      return `https://www.b-tu.de/modul/${code}`;
+    }
+
+    // 3. Fallback: check secondary same-origin b-tu.de info link
+    for (const a of anchors) {
+      if (a === primary) continue;
+      if (a.classList.contains('btu-tree-register') || a.classList.contains('btu-tree-cancel')) continue;
+      const url = extractUrlFromAnchor(a);
+      if (!url) continue;
+      const lower = url.toLowerCase();
+      if (lower.includes('auswahlbaum') || lower.includes('storno') || lower.includes('anmeld')) continue;
+      return url;
+    }
+
+    return null;
+  }
+
+  function extractFieldByLabels(doc, labelPatterns) {
+    const clean = (s) => (s || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+    const matchesLabel = (text) => {
+      const t = clean(text).replace(/:\s*$/, '').toLowerCase();
+      return labelPatterns.some((re) => re.test(t));
+    };
+
+    // 1. Standard table rows (th/td or td/td)
+    for (const tr of doc.querySelectorAll('tr')) {
+      const cells = Array.from(tr.children).filter((c) => c.tagName === 'TH' || c.tagName === 'TD');
+      if (cells.length >= 2 && matchesLabel(cells[0].textContent)) {
+        return { el: cells[1], text: clean(cells[1].textContent) };
+      }
+    }
+
+    // 2. Definition lists (dt/dd)
+    for (const dt of doc.querySelectorAll('dt')) {
+      if (matchesLabel(dt.textContent) && dt.nextElementSibling && dt.nextElementSibling.tagName === 'DD') {
+        return { el: dt.nextElementSibling, text: clean(dt.nextElementSibling.textContent) };
+      }
+    }
+
+    // 3. Fallback: bold/label/heading followed by sibling element
+    for (const el of doc.querySelectorAll('strong, b, label, h2, h3, h4, div, span')) {
+      if (el.children.length > 0 && el.tagName !== 'DIV' && el.tagName !== 'SPAN') continue;
+      if (el.textContent.trim().length > 60) continue;
+      if (matchesLabel(el.textContent)) {
+        const next = el.nextElementSibling;
+        if (next && clean(next.textContent)) {
+          return { el: next, text: clean(next.textContent) };
+        }
+        const parentNext = el.parentElement && el.parentElement.nextElementSibling;
+        if (parentNext && clean(parentNext.textContent)) {
+          return { el: parentNext, text: clean(parentNext.textContent) };
+        }
+      }
+    }
+
+    return null;
+  }
+
+  function parseMandatoryPrereqs(field) {
+    if (!field) return null;
+    const raw = (field.text || '').trim();
+    if (!raw || /^(none|keine?|nein|no|n\/a|-\s*|–\s*|—\s*|entfällt|\.+)$/i.test(raw)) {
+      return { label: 'NO', hasPrereq: false, count: 0, raw: raw || 'None' };
+    }
+
+    // Count structured list items if present
+    let count = 0;
+    if (field.el) {
+      const listItems = field.el.querySelectorAll('li');
+      if (listItems.length > 0) {
+        count = Array.from(listItems).filter((li) => (li.textContent || '').trim().length > 0).length;
+      } else {
+        const lines = (field.el.innerText || field.el.textContent || '')
+          .split(/\n+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        if (lines.length > 1) {
+          count = lines.length;
+        }
+      }
+    }
+    if (count === 0) {
+      const moduleCodes = raw.match(/\b\d{5}\b/g);
+      count = moduleCodes && moduleCodes.length > 0 ? moduleCodes.length : 1;
+    }
+
+    return { label: `YES-${count}`, hasPrereq: true, count, raw };
+  }
+
+  function parseModuleDescription(doc) {
+    const creditsField = extractFieldByLabels(doc, [
+      /^credits$/,
+      /^ects$/,
+      /^ects[- ]credits$/,
+      /^leistungspunkte$/,
+      /^credit points$/,
+      /^lp$/
+    ]);
+    const prereqField = extractFieldByLabels(doc, [
+      /^mandatory prerequisites$/,
+      /^compulsory prerequisites$/,
+      /^verbindliche voraussetzungen$/,
+      /^zwingende voraussetzungen$/,
+      /^formale voraussetzungen$/,
+      /^teilnahmevoraussetzungen$/
+    ]);
+    const examField = extractFieldByLabels(doc, [
+      /^module examination$/,
+      /^type of examination$/,
+      /^examination$/,
+      /^modulprüfung$/,
+      /^prüfungsform$/,
+      /^art der prüfung$/
+    ]);
+
+    let credits = creditsField ? (creditsField.text.match(/\d+(?:[.,]\d+)?/) || [creditsField.text])[0] : '';
+    let prereq = parseMandatoryPrereqs(prereqField);
+    let exam = examField ? examField.text : '';
+
+    // Plain-text fallback (handles BTU /modul/<code> pages cleanly)
+    const bodyText = ((doc.body && doc.body.textContent) || '').replace(/\u00a0/g, ' ');
+    if (!credits) {
+      const m = bodyText.match(/(?:Credits|Leistungspunkte|ECTS)\s*:\s*(\d+(?:[.,]\d+)?)/i);
+      if (m) credits = m[1];
+    }
+    if (!prereq) {
+      const m = bodyText.match(
+        /(?:Mandatory Prerequisites|Verbindliche Voraussetzungen|Zwingende Voraussetzungen)\s*:\s*([^\n\r]{1,220})/i
+      );
+      if (m) prereq = parseMandatoryPrereqs({ el: null, text: m[1].trim() });
+    }
+    if (!exam) {
+      const m = bodyText.match(
+        /(?:Module Examination|Modulprüfung|Prüfungsform)\s*:\s*([^\n\r]{1,120})/i
+      );
+      if (m) exam = m[1].trim();
+    }
+
+    // Also try line-by-line label -> next-line value (matches BTU /modul/14015 copied structure!)
+    if (!credits || !prereq || !exam) {
+      const lines = bodyText
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter(Boolean);
+      for (let i = 0; i < lines.length - 1; i += 1) {
+        const key = lines[i].replace(/:\s*$/, '').toLowerCase();
+        const nextVal = lines[i + 1];
+        if (!credits && /^(credits|leistungspunkte|ects)$/.test(key)) {
+          const cm = nextVal.match(/\d+(?:[.,]\d+)?/);
+          if (cm) credits = cm[0];
+        } else if (
+          !prereq &&
+          /^(mandatory prerequisites|compulsory prerequisites|verbindliche voraussetzungen|zwingende voraussetzungen)$/.test(
+            key
+          )
+        ) {
+          prereq = parseMandatoryPrereqs({ el: null, text: nextVal });
+        } else if (
+          !exam &&
+          /^(module examination|type of examination|modulprüfung|prüfungsform)$/.test(key)
+        ) {
+          exam = nextVal;
+        }
+      }
+    }
+
+    if (!credits && !prereq && !exam) return null;
+    return { credits, prereq, exam };
+  }
+
+  function renderModuleBadges(li, info) {
+    if (!info) return;
+    let row = li.querySelector(':scope > .btu-mod-badges');
+    if (!row) {
+      row = document.createElement('div');
+      row.className = 'btu-mod-badges btu-injected';
+      const nestedUl = li.querySelector(':scope > ul');
+      if (nestedUl) li.insertBefore(row, nestedUl);
+      else li.appendChild(row);
+    }
+    row.textContent = '';
+
+    if (info.credits) {
+      const c = document.createElement('span');
+      c.className = 'btu-mod-badge btu-mod-badge--credits';
+      c.textContent = `Credits: ${info.credits}`;
+      row.appendChild(c);
+    }
+
+    if (info.prereq) {
+      const p = document.createElement('span');
+      p.className = `btu-mod-badge ${info.prereq.hasPrereq ? 'btu-mod-badge--prereq-yes' : 'btu-mod-badge--prereq-no'
+        }`;
+      p.textContent = `Mandatory Prerequisites: ${info.prereq.label}`;
+      if (info.prereq.hasPrereq && info.prereq.raw) {
+        p.title = info.prereq.raw;
+      }
+      row.appendChild(p);
+    }
+
+    if (info.exam) {
+      const ex = document.createElement('span');
+      ex.className = 'btu-mod-badge btu-mod-badge--exam';
+      ex.textContent = `Exam: ${info.exam}`;
+      row.appendChild(ex);
+    }
+  }
+
+  function parseModulePreview(doc, code) {
+    const basic = parseModuleDescription(doc) || {};
+    const titleField = extractFieldByLabels(doc, [/^module title$/, /^modultitel$/]);
+    const langField = extractFieldByLabels(doc, [
+      /^language of teaching\s*\/\s*examination$/,
+      /^language$/,
+      /^lehrsprache$/,
+      /^unterrichtssprache$/
+    ]);
+    const freqField = extractFieldByLabels(doc, [
+      /^frequency of offer$/,
+      /^angebotshäufigkeit$/,
+      /^turnus$/
+    ]);
+    const staffField = extractFieldByLabels(doc, [
+      /^responsible staff member$/,
+      /^modulverantwortliche[r]?$/,
+      /^verantwortlich$/
+    ]);
+    const outcomeField = extractFieldByLabels(doc, [
+      /^learning outcome$/,
+      /^lernergebnisse$/,
+      /^qualifikationsziele$/
+    ]);
+    const h1 = doc.querySelector('h1');
+    const heading = titleField
+      ? `${code} - ${titleField.text}`
+      : h1
+        ? h1.textContent.replace(/Modulübersicht/i, '').trim()
+        : `Module ${code}`;
+
+    return {
+      heading,
+      credits: basic.credits || '',
+      prereq: basic.prereq || null,
+      exam: basic.exam || '',
+      language: langField ? langField.text : '',
+      frequency: freqField ? freqField.text : '',
+      staff: staffField ? staffField.text : '',
+      outcome: outcomeField ? outcomeField.text.slice(0, 320) : ''
+    };
+  }
+
+  function renderModuleLoading(li) {
+    if (li.querySelector(':scope > .btu-mod-badges')) return;
+    const row = document.createElement('div');
+    row.className = 'btu-mod-badges btu-injected';
+    const b = document.createElement('span');
+    b.className = 'btu-mod-badge btu-mod-badge--loading';
+    const spin = document.createElement('span');
+    spin.className = 'btu-spinner';
+    spin.setAttribute('aria-hidden', 'true');
+    b.appendChild(spin);
+    const txt = document.createElement('span');
+    txt.textContent = 'Loading module details…';
+    b.appendChild(txt);
+    row.appendChild(b);
+    const nestedUl = li.querySelector(':scope > ul');
+    if (nestedUl) li.insertBefore(row, nestedUl);
+    else li.appendChild(row);
+  }
+
+  function clearModuleLoading(li) {
+    const row = li.querySelector(':scope > .btu-mod-badges');
+    if (row && row.querySelector('.btu-mod-badge--loading')) {
+      row.remove();
+    }
+  }
+
+  function renderModuleUnavailable(li, label) {
+    const row = li.querySelector(':scope > .btu-mod-badges');
+    if (row && row.querySelector('.btu-mod-badge--loading')) {
+      row.textContent = '';
+      const b = document.createElement('span');
+      b.className = 'btu-mod-badge';
+      b.textContent = label;
+      row.appendChild(b);
+    }
+  }
+
+  function pumpModuleFetchQueue() {
+    while (activeModuleFetches < MAX_MODULE_CONCURRENCY && moduleFetchQueue.length > 0) {
+      const { li, href } = moduleFetchQueue.shift();
+      if (!li.isConnected) continue;
+      if (moduleInfoCache.has(href)) {
+        const cached = moduleInfoCache.get(href);
+        if (cached) renderModuleBadges(li, cached);
+        else clearModuleLoading(li);
+        continue;
+      }
+
+      activeModuleFetches += 1;
+      renderModuleLoading(li);
+      (async () => {
+        try {
+          const url = new URL(href, window.location.origin);
+          if (!isSameOriginBtuModuleUrl(url.toString())) {
+            clearModuleLoading(li);
+            return;
+          }
+          const res = await window.fetch(url.toString(), {
+            method: 'GET',
+            credentials: 'same-origin'
+          });
+          if (!res.ok) {
+            moduleInfoCache.set(href, null);
+            renderModuleUnavailable(li, `Info unavailable (${res.status})`);
+            return;
+          }
+          const html = await res.text();
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          const info = parseModuleDescription(doc);
+          const codeMatch = href.match(/\/modul\/(\d+)/i);
+          const code = codeMatch ? codeMatch[1] : href;
+          if (info) {
+            info.ts = Date.now();
+            moduleInfoCache.set(href, info);
+            modulePreviewCache.set(href, parseModulePreview(doc, code));
+            scheduleSaveModuleCache();
+            if (li.isConnected) renderModuleBadges(li, info);
+          } else {
+            moduleInfoCache.set(href, null);
+            clearModuleLoading(li);
+          }
+        } catch {
+          moduleInfoCache.set(href, null);
+          renderModuleUnavailable(li, 'Info unavailable');
+        } finally {
+          activeModuleFetches -= 1;
+          pumpModuleFetchQueue();
+        }
+      })();
+    }
+  }
+
+  function queueModuleInfoForItem(li) {
+    if (!li || li.dataset.btuInfoQueued === '1') return;
+    const href = findModuleInfoLink(li);
+    if (!href) return;
+    li.dataset.btuInfoQueued = '1';
+
+    if (moduleInfoCache.has(href)) {
+      const cached = moduleInfoCache.get(href);
+      if (cached) renderModuleBadges(li, cached);
+      return;
+    }
+    moduleFetchQueue.push({ li, href });
+    pumpModuleFetchQueue();
+  }
+
+  function attachModuleInfoObserver(treeRoot, moduleItems) {
+    if (!moduleItems || moduleItems.length === 0) return;
+
+    // Immediately queue visible modules (up to 15) so search results & top rows show right away
+    let queuedNow = 0;
+    for (const li of moduleItems) {
+      if (li.classList.contains('btu-tree-hidden')) continue;
+      if (li.dataset.btuInfoQueued === '1') continue;
+      queueModuleInfoForItem(li);
+      queuedNow += 1;
+      if (queuedNow >= 15) break;
+    }
+
+    if (typeof IntersectionObserver === 'function') {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting && !entry.target.classList.contains('btu-tree-hidden')) {
+              queueModuleInfoForItem(entry.target);
+              io.unobserve(entry.target);
+            }
+          }
+        },
+        { rootMargin: '240px 0px' }
+      );
+      for (const li of moduleItems) {
+        if (li.dataset.btuInfoQueued !== '1') io.observe(li);
+      }
+    }
+  }
+
   // ---------- 6. Exam Tree Styling, Expand-All Categories & Inline Course Details ----------
 
   // Strictly locked same-origin helper: ONLY permits https://www.b-tu.de/qispos11/*
@@ -1274,11 +1776,11 @@
 
   function isSlotDetailRow(li) {
     const txt = getOwnTextWithoutNestedLists(li);
-    if (/^(datum|date|prÃ¼fer|examiner|termin|attempt)\s*:/i.test(txt)) return true;
+    if (/^(datum|date|prüfer|examiner|termin|attempt)\s*:/i.test(txt)) return true;
     const links = Array.from(li.querySelectorAll('a[href]')).filter((a) => a.closest('li') === li);
     return links.some((a) => {
       const t = (a.textContent || '').toLowerCase();
-      return t.includes('prÃ¼fung anmelden') || t.includes('register for exam');
+      return t.includes('prüfung anmelden') || t.includes('register for exam');
     });
   }
 
@@ -1295,7 +1797,7 @@
           src.includes('modul') ||
           src.includes('anm') ||
           alt.includes('modul') ||
-          alt.includes('prÃ¼fung') ||
+          alt.includes('prüfung') ||
           alt.includes('exam')
         );
       });
@@ -1387,7 +1889,7 @@
         ) {
           a.classList.add('btu-tree-cancel');
         } else if (
-          txt.includes('prÃ¼fung anmelden') ||
+          txt.includes('prüfung anmelden') ||
           txt.includes('register for exam') ||
           href.includes('anmeld')
         ) {
@@ -1445,13 +1947,166 @@
     ) {
       return false;
     }
+    // Only run the module-search / category-tabs / badge-fetcher on Exam Registration tree
     return (
       href.includes('state=prfAnmStudent') ||
-      href.includes('struct=auswahlBaum') ||
-      href.includes('moduleParameter=prfAnmStudent') ||
-      href.includes('state=examsinfosStudent') ||
-      href.includes('state=notenspiegelStudent')
+      href.includes('moduleParameter=prfAnmStudent')
     );
+  }
+
+  // Smooth UX for Registered Module Exams & Grade Overview degree-picker tree:
+  // Auto-expands the degree node and injects the actual list table right below (no 2-click hunting!)
+  function enhanceDegreePickerTree() {
+    const href = window.location.href || '';
+    const isExamsInfo = href.includes('state=examsinfosStudent') && !href.includes('next=list.vm');
+    const isGradeTree = href.includes('state=notenspiegelStudent') && !href.includes('next=list.vm') && href.includes('next=tree.vm');
+    if (!isExamsInfo && !isGradeTree) return;
+
+    const mainArea = document.querySelector('.content_max_portal_qis, .content_max, .content');
+    if (!mainArea || mainArea.dataset.btuDegreeEnhanced === '1') return;
+    mainArea.dataset.btuDegreeEnhanced = '1';
+
+    const treeRoot = mainArea.querySelector('ul');
+    if (!treeRoot) return;
+    treeRoot.classList.add('btu-tree-root');
+
+    // Add a clean inline banner showing live auto-load status + 1-click button
+    const statusBox = document.createElement('div');
+    statusBox.className = 'btu-table-toolbar btu-injected';
+    const statusText = document.createElement('span');
+    statusText.className = 'btu-table-count';
+    statusText.style.display = 'inline-flex';
+    statusText.style.alignItems = 'center';
+    statusText.style.gap = '8px';
+    const sp = document.createElement('span');
+    sp.className = 'btu-spinner';
+    const msg = document.createElement('span');
+    msg.textContent = isExamsInfo
+      ? 'Loading your registered module exams…'
+      : 'Loading your grade overview…';
+    statusText.appendChild(sp);
+    statusText.appendChild(msg);
+    statusBox.appendChild(statusText);
+
+    const actionsWrap = document.createElement('div');
+    actionsWrap.className = 'btu-toolbar-actions';
+
+    const openLink = document.createElement('a');
+    openLink.className = 'btu-expand-btn';
+    openLink.style.textDecoration = 'none';
+    openLink.hidden = true;
+    openLink.textContent = isExamsInfo ? 'Open full table →' : 'Open grade overview →';
+    actionsWrap.appendChild(openLink);
+    statusBox.appendChild(actionsWrap);
+
+    treeRoot.insertAdjacentElement('afterend', statusBox);
+
+    function findListLink(doc) {
+      const anchors = Array.from(doc.querySelectorAll('a[href]'));
+      // Prefer direct createInfos=Y / next=list.vm link (the real final table!)
+      return (
+        anchors.find((a) => {
+          const h = a.getAttribute('href') || '';
+          return (
+            isSameOriginQisposUrl(h) &&
+            (h.includes('createInfos=Y') || h.includes('next=list.vm'))
+          );
+        }) || null
+      );
+    }
+
+    (async () => {
+      try {
+        let listAnchor = findListLink(document);
+        let listHref = listAnchor ? listAnchor.getAttribute('href') : null;
+
+        // If degree node is still collapsed, auto-expand the single degree node first
+        if (!listHref) {
+          const expandAnchor = Array.from(treeRoot.querySelectorAll('a[href]')).find((a) => {
+            const h = a.getAttribute('href') || '';
+            return isSameOriginQisposUrl(h) && h.includes('auswahlBaum') && h.includes('nodeID=');
+          });
+          if (expandAnchor) {
+            const expandedDoc = await fetchSameOriginQisposDoc(expandAnchor.getAttribute('href'));
+            listAnchor = findListLink(expandedDoc);
+            listHref = listAnchor ? listAnchor.getAttribute('href') : null;
+          }
+        }
+
+        if (!listHref) {
+          sp.remove();
+          msg.textContent = 'Select your degree programme below to view the table.';
+          return;
+        }
+
+        openLink.href = listHref;
+        openLink.hidden = false;
+
+        // Fetch and render the real table directly inline — zero extra clicks!
+        const listDoc = await fetchSameOriginQisposDoc(listHref);
+        const listArea = listDoc.querySelector('.content_max_portal_qis, .content_max, .content');
+        const listTables = listArea ? Array.from(listArea.querySelectorAll('table')) : [];
+
+        // Surface PDF / print / transcript download links directly in the top bar
+        if (listArea) {
+          const pdfLinks = Array.from(listArea.querySelectorAll('a[href]')).filter((a) => {
+            const h = (a.getAttribute('href') || '').toLowerCase();
+            const t = (a.textContent || '').toLowerCase();
+            const img = a.querySelector('img');
+            const imgSrc = img ? (img.getAttribute('src') || '').toLowerCase() : '';
+            return (
+              h.includes('pdf') ||
+              h.includes('createpdf') ||
+              h.includes('druck') ||
+              h.includes('print') ||
+              t.includes('pdf') ||
+              imgSrc.includes('pdf')
+            );
+          });
+
+          const seenPdf = new Set();
+          for (const pl of pdfLinks) {
+            const rawHref = pl.getAttribute('href');
+            if (!rawHref || seenPdf.has(rawHref) || !isSameOriginQisposUrl(rawHref)) continue;
+            seenPdf.add(rawHref);
+
+            const pdfBtn = document.createElement('a');
+            pdfBtn.className = 'btu-expand-btn';
+            pdfBtn.style.textDecoration = 'none';
+            pdfBtn.href = rawHref;
+            pdfBtn.target = '_blank';
+            pdfBtn.rel = 'noopener noreferrer';
+            const label = (pl.textContent || '').replace(/\s+/g, ' ').trim();
+            pdfBtn.textContent = label ? `PDF: ${label}` : 'Download PDF ↗';
+            actionsWrap.insertBefore(pdfBtn, openLink);
+          }
+        }
+
+        if (listTables.length === 0) {
+          sp.remove();
+          msg.textContent = 'Ready — click the button to open your table.';
+          return;
+        }
+
+        const inlineWrap = document.createElement('div');
+        inlineWrap.className = 'btu-inline-list btu-injected';
+        inlineWrap.style.marginTop = '12px';
+
+        for (const tbl of listTables) {
+          inlineWrap.appendChild(document.importNode(tbl, true));
+        }
+
+        statusBox.insertAdjacentElement('afterend', inlineWrap);
+        sp.remove();
+        msg.textContent = 'Loaded automatically below.';
+
+        // Apply clean table styling + local search bar to the newly injected tables
+        enhanceDataTables();
+      } catch {
+        sp.remove();
+        msg.textContent = 'Could not auto-load — click your degree below.';
+      }
+    })();
   }
 
   function findMainTreeInDoc(doc) {
@@ -1508,7 +2163,7 @@
     clearBtn.className = 'btu-table-search-clear';
     clearBtn.setAttribute('aria-label', T.clearSearch);
     clearBtn.title = T.clearSearch;
-    clearBtn.textContent = 'Ã—';
+    clearBtn.textContent = '×';
 
     searchWrap.appendChild(input);
     searchWrap.appendChild(clearBtn);
@@ -1688,6 +2343,16 @@
 
       clearBtn.classList.toggle('is-visible', raw.length > 0);
       countEl.textContent = T.treeCount(shown, state.moduleItems.length);
+
+      // Immediately fetch module summary badges for visible search/tab results
+      let queuedVisible = 0;
+      for (const li of state.moduleItems) {
+        if (li.classList.contains('btu-tree-hidden')) continue;
+        if (li.dataset.btuInfoQueued === '1') continue;
+        queueModuleInfoForItem(li);
+        queuedVisible += 1;
+        if (queuedVisible >= 15) break;
+      }
     }
 
     regFilterBtn.addEventListener('click', () => {
@@ -1737,6 +2402,7 @@
             renderCategoryTabs();
             syncExpandButton();
             applyTreeFilter();
+            attachModuleInfoObserver(treeRoot, state.moduleItems);
             return;
           }
         }
@@ -1751,75 +2417,112 @@
     // Sequentially expand all collapsed categories via same-origin QISPOS links
     expandBtn.addEventListener('click', expandAllCollapsedCategories);
 
-    // Inline expand/collapse for clicking a module (keeps scroll, active tab & search filter!)
-    treeRoot.addEventListener('click', async (e) => {
-      const link = e.target.closest('a[href]');
-      if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-
-      // Never intercept Register, Cancel, or Info (i) links
-      if (
-        link.classList.contains('btu-tree-register') ||
-        link.classList.contains('btu-tree-cancel') ||
-        link.querySelector('img[src*="info"]') ||
-        (link.getAttribute('target') && link.getAttribute('target') !== '_self')
-      ) {
-        return;
-      }
-
-      const li = link.closest('li');
-      if (!li || !li.classList.contains('btu-tree-leaf')) return;
-
-      const primaryLink = getOwnAnchor(li);
-      if (link !== primaryLink) return;
-
-      const href = link.getAttribute('href');
-      if (!isSameOriginQisposUrl(href)) return;
-      if (!href.includes('auswahlBaum') && !href.includes('expand=') && !href.includes('nodeID=')) {
-        return;
-      }
-
-      e.preventDefault();
-
-      li.classList.add('is-loading');
-      let badge = li.querySelector(':scope > .btu-inline-loading');
-      if (!badge) {
-        badge = document.createElement('span');
-        badge.className = 'btu-inline-loading btu-injected';
-        badge.textContent = T.loadingDetails;
-        primaryLink.insertAdjacentElement('afterend', badge);
-      }
-
+    function getNodeIdFromHref(rawHref) {
+      if (!rawHref) return '';
       try {
-        const doc = await fetchSameOriginQisposDoc(href);
-        const updatedTree = findMainTreeInDoc(doc);
-        if (!updatedTree) {
-          window.location.href = href;
-          return;
-        }
-
-        const targetLabel = (primaryLink.textContent || '').trim();
-        const updatedLi = Array.from(updatedTree.querySelectorAll('li')).find((cand) => {
-          const a = getOwnAnchor(cand);
-          return a && (a.textContent || '').trim() === targetLabel;
-        });
-
-        if (!updatedLi) {
-          window.location.href = href;
-          return;
-        }
-
-        const imported = document.importNode(updatedLi, true);
-        li.replaceChildren(...Array.from(imported.childNodes));
-        li.classList.remove('is-loading');
-
-        state = classifyAndStyleTree(treeRoot);
-        renderCategoryTabs();
-        syncExpandButton();
-        applyTreeFilter();
+        const u = new URL(rawHref, window.location.origin);
+        return u.searchParams.get('nodeID') || '';
       } catch {
-        window.location.href = href;
+        return '';
       }
-    });
+    }
+
+    // Inline expand/collapse for clicking a module (keeps scroll, active tab & search filter!)
+    treeRoot.addEventListener(
+      'click',
+      async (e) => {
+        const link = e.target.closest('a[href]');
+        if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+        // Never intercept Register, Cancel, or Info (i) links
+        if (
+          link.classList.contains('btu-tree-register') ||
+          link.classList.contains('btu-tree-cancel') ||
+          link.querySelector('img[src*="info" i]') ||
+          (link.getAttribute('target') && link.getAttribute('target') !== '_self')
+        ) {
+          return;
+        }
+
+        const li = link.closest('li');
+        if (!li || !li.classList.contains('btu-tree-leaf')) return;
+
+        const primaryLink = getOwnAnchor(li);
+        if (link !== primaryLink) return;
+
+        const href = link.getAttribute('href');
+        if (!isSameOriginQisposUrl(href)) return;
+        if (!href.includes('auswahlBaum') && !href.includes('expand=') && !href.includes('nodeID=')) {
+          return;
+        }
+
+        e.preventDefault();
+        e.stopPropagation();
+
+        li.classList.add('is-loading');
+        let badge = li.querySelector(':scope > .btu-inline-loading');
+        if (!badge) {
+          badge = document.createElement('span');
+          badge.className = 'btu-inline-loading btu-injected';
+          badge.textContent = T.loadingDetails;
+          primaryLink.insertAdjacentElement('afterend', badge);
+        }
+
+        try {
+          const doc = await fetchSameOriginQisposDoc(href);
+          const updatedTree = findMainTreeInDoc(doc);
+          if (!updatedTree) {
+            li.classList.remove('is-loading');
+            badge.remove();
+            return;
+          }
+
+          const targetNodeId = getNodeIdFromHref(href);
+          const targetLabel = (primaryLink.textContent || '').replace(/\s+/g, ' ').trim();
+          const candidates = Array.from(updatedTree.querySelectorAll('li'));
+
+          // Match by exact nodeID first (reliable across languages/whitespace), then normalized label
+          let updatedLi = targetNodeId
+            ? candidates.find((cand) => {
+              const a = getOwnAnchor(cand);
+              return a && getNodeIdFromHref(a.getAttribute('href')) === targetNodeId;
+            })
+            : null;
+          if (!updatedLi) {
+            updatedLi = candidates.find((cand) => {
+              const a = getOwnAnchor(cand);
+              return a && (a.textContent || '').replace(/\s+/g, ' ').trim() === targetLabel;
+            });
+          }
+
+          if (!updatedLi) {
+            li.classList.remove('is-loading');
+            badge.remove();
+            return;
+          }
+
+          const existingBadges = li.querySelector(':scope > .btu-mod-badges');
+          const imported = document.importNode(updatedLi, true);
+          li.replaceChildren(...Array.from(imported.childNodes));
+          if (existingBadges) {
+            const nestedUl = li.querySelector(':scope > ul');
+            if (nestedUl) li.insertBefore(existingBadges, nestedUl);
+            else li.appendChild(existingBadges);
+          }
+          li.classList.remove('is-loading');
+
+          state = classifyAndStyleTree(treeRoot);
+          renderCategoryTabs();
+          syncExpandButton();
+          applyTreeFilter();
+          attachModuleInfoObserver(treeRoot, state.moduleItems);
+        } catch {
+          li.classList.remove('is-loading');
+          if (badge) badge.remove();
+        }
+      },
+      true
+    );
 
     input.addEventListener('input', applyTreeFilter);
     input.addEventListener('keydown', (e) => {
@@ -1839,10 +2542,238 @@
     syncExpandButton();
     applyTreeFilter();
 
+    // Load cached module metadata first (0ms), then fetch only uncached visible items
+    loadModuleCache().then(() => {
+      attachModuleInfoObserver(treeRoot, state.moduleItems);
+    });
+
+    // Hover preview popup on the (i) info icon next to each course
+    initModuleHoverPreview(treeRoot);
+
     // Auto-expand collapsed categories by default so the tab bar & global search work immediately
     if (state.collapsedCategories.length > 0 && state.collapsedCategories.length <= 20) {
       expandAllCollapsedCategories();
     }
+  }
+
+  function initModuleHoverPreview(treeRoot) {
+    if (document.querySelector('.btu-info-preview')) return;
+
+    const preview = document.createElement('div');
+    preview.className = 'btu-info-preview btu-injected';
+    preview.hidden = true;
+    preview.setAttribute('role', 'tooltip');
+    document.body.appendChild(preview);
+
+    let hideTimer = null;
+    let activeHref = '';
+
+    function positionPreview(anchorEl) {
+      const rect = anchorEl.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const pw = Math.min(390, vw - 24);
+      let left = rect.right + 10;
+      if (left + pw > vw - 12) left = Math.max(12, rect.left - pw - 10);
+      let top = rect.top - 12;
+      if (top + 320 > vh - 12) top = Math.max(12, vh - 360);
+      preview.style.left = `${left}px`;
+      preview.style.top = `${top}px`;
+    }
+
+    function renderPreviewLoading(href, code) {
+      preview.textContent = '';
+      const head = document.createElement('div');
+      head.className = 'btu-ip-head';
+      const t = document.createElement('div');
+      t.className = 'btu-ip-title';
+      t.textContent = code ? `Module ${code}` : 'Module Preview';
+      head.appendChild(t);
+      preview.appendChild(head);
+
+      const body = document.createElement('div');
+      body.className = 'btu-ip-body';
+      const row = document.createElement('div');
+      row.style.display = 'flex';
+      row.style.alignItems = 'center';
+      row.style.gap = '8px';
+      const sp = document.createElement('span');
+      sp.className = 'btu-spinner';
+      const tx = document.createElement('span');
+      tx.textContent = 'Loading course overview…';
+      row.appendChild(sp);
+      row.appendChild(tx);
+      body.appendChild(row);
+      preview.appendChild(body);
+
+      const foot = document.createElement('div');
+      foot.className = 'btu-ip-foot';
+      const a = document.createElement('a');
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = 'Open full page ↗';
+      foot.appendChild(a);
+      preview.appendChild(foot);
+    }
+
+    function renderPreviewData(href, data) {
+      preview.textContent = '';
+      const head = document.createElement('div');
+      head.className = 'btu-ip-head';
+      const t = document.createElement('div');
+      t.className = 'btu-ip-title';
+      t.textContent = data.heading;
+      head.appendChild(t);
+      preview.appendChild(head);
+
+      const body = document.createElement('div');
+      body.className = 'btu-ip-body';
+
+      const pills = document.createElement('div');
+      pills.className = 'btu-ip-pills';
+      if (data.credits) {
+        const p = document.createElement('span');
+        p.className = 'btu-mod-badge btu-mod-badge--credits';
+        p.textContent = `Credits: ${data.credits}`;
+        pills.appendChild(p);
+      }
+      if (data.prereq) {
+        const p = document.createElement('span');
+        p.className = `btu-mod-badge ${data.prereq.hasPrereq ? 'btu-mod-badge--prereq-yes' : 'btu-mod-badge--prereq-no'
+          }`;
+        p.textContent = `Prerequisites: ${data.prereq.label}`;
+        pills.appendChild(p);
+      }
+      if (data.exam) {
+        const p = document.createElement('span');
+        p.className = 'btu-mod-badge btu-mod-badge--exam';
+        p.textContent = data.exam;
+        pills.appendChild(p);
+      }
+      if (pills.childNodes.length > 0) body.appendChild(pills);
+
+      function addField(label, val) {
+        if (!val) return;
+        const f = document.createElement('div');
+        f.className = 'btu-ip-field';
+        const l = document.createElement('span');
+        l.className = 'btu-ip-label';
+        l.textContent = label;
+        const v = document.createElement('span');
+        v.className = 'btu-ip-val';
+        v.textContent = val;
+        f.appendChild(l);
+        f.appendChild(v);
+        body.appendChild(f);
+      }
+
+      if (data.prereq && data.prereq.hasPrereq) {
+        addField('Mandatory Prerequisites', data.prereq.raw);
+      }
+      addField('Language', data.language);
+      addField('Frequency', data.frequency);
+      addField('Responsible Staff', data.staff);
+      addField('Learning Outcome', data.outcome ? `${data.outcome}${data.outcome.length >= 320 ? '…' : ''}` : '');
+
+      preview.appendChild(body);
+
+      const foot = document.createElement('div');
+      foot.className = 'btu-ip-foot';
+      const a = document.createElement('a');
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = 'Open full module page ↗';
+      foot.appendChild(a);
+      preview.appendChild(foot);
+    }
+
+    function scheduleHide() {
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(() => {
+        preview.hidden = true;
+        activeHref = '';
+      }, 220);
+    }
+
+    preview.addEventListener('mouseenter', () => window.clearTimeout(hideTimer));
+    preview.addEventListener('mouseleave', scheduleHide);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !preview.hidden) {
+        preview.hidden = true;
+        activeHref = '';
+      }
+    });
+
+    treeRoot.addEventListener(
+      'mouseenter',
+      async (e) => {
+        const a = e.target.closest('a');
+        if (!a) return;
+        const li = a.closest('li.btu-tree-leaf');
+        if (!li) return;
+        const primary = getOwnAnchor(li);
+        if (a === primary) return;
+        if (a.classList.contains('btu-tree-register') || a.classList.contains('btu-tree-cancel')) return;
+
+        const code = extractModuleCode(li);
+        const href = findModuleInfoLink(li);
+        if (!href) return;
+
+        window.clearTimeout(hideTimer);
+        activeHref = href;
+        positionPreview(a);
+        preview.hidden = false;
+
+        if (modulePreviewCache.has(href)) {
+          renderPreviewData(href, modulePreviewCache.get(href));
+          return;
+        }
+
+        renderPreviewLoading(href, code);
+
+        try {
+          const url = new URL(href, window.location.origin);
+          if (!isSameOriginBtuModuleUrl(url.toString())) return;
+          const res = await window.fetch(url.toString(), {
+            method: 'GET',
+            credentials: 'same-origin'
+          });
+          if (!res.ok) return;
+          const html = await res.text();
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          const data = parseModulePreview(doc, code || '');
+          modulePreviewCache.set(href, data);
+
+          const basic = parseModuleDescription(doc);
+          if (basic) {
+            basic.ts = Date.now();
+            moduleInfoCache.set(href, basic);
+            scheduleSaveModuleCache();
+            if (li.isConnected) renderModuleBadges(li, basic);
+          }
+
+          if (activeHref === href && !preview.hidden) {
+            renderPreviewData(href, data);
+          }
+        } catch {
+          // Keep Open full page link visible
+        }
+      },
+      true
+    );
+
+    treeRoot.addEventListener(
+      'mouseleave',
+      (e) => {
+        if (e.target.closest && e.target.closest('a')) {
+          scheduleHide();
+        }
+      },
+      true
+    );
   }
 
   // ---------- 7. Local Table Search & Responsive Scroll ----------
@@ -1888,6 +2819,10 @@
 
       if (dataRows.length < 3) continue;
 
+      // Skip narrow 2-column key-value info tables (e.g., student metadata box)
+      const maxCols = dataRows.reduce((m, tr) => Math.max(m, tr.children.length), 0);
+      if (maxCols <= 2) continue;
+
       const toolbar = document.createElement('div');
       toolbar.className = 'btu-table-toolbar btu-injected';
 
@@ -1907,7 +2842,7 @@
       clearBtn.className = 'btu-table-search-clear';
       clearBtn.setAttribute('aria-label', T.clearSearch);
       clearBtn.title = T.clearSearch;
-      clearBtn.textContent = 'Ã—';
+      clearBtn.textContent = '×';
 
       searchWrap.appendChild(input);
       searchWrap.appendChild(clearBtn);
@@ -2004,10 +2939,10 @@
     credit.className = 'btu-ext-credit btu-injected';
 
     const by = document.createElement('span');
-    by.textContent = 'BTU Portal Enhancer v3.0.0 Â· by Shazim Ali Mughal';
+    by.textContent = 'BTU Portal Enhancer v3.6.0 · by Shazim Ali Mughal';
 
     const sep = document.createElement('span');
-    sep.textContent = 'Â·';
+    sep.textContent = '·';
     sep.setAttribute('aria-hidden', 'true');
 
     const feedback = document.createElement('a');
@@ -2017,7 +2952,7 @@
     feedback.textContent = LANG === 'de' ? 'Feedback / Feature-Wunsch' : 'Feedback / Feature request';
 
     const sep2 = document.createElement('span');
-    sep2.textContent = 'Â·';
+    sep2.textContent = '·';
     sep2.setAttribute('aria-hidden', 'true');
 
     const mail = document.createElement('a');
@@ -2038,6 +2973,7 @@
   enhanceLandingDashboard();
   enhanceSubmenuCards();
   enhanceExamTree();
+  enhanceDegreePickerTree();
   enhanceDataTables();
   enhanceAccessibility();
   enhanceFooterCredit();

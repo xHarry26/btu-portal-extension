@@ -103,7 +103,7 @@
   const strong = document.createElement('strong');
   strong.textContent = 'BTU Hub';
   const sub = document.createElement('span');
-  sub.textContent = 'Links, settings & feedback · v3.2.0';
+  sub.textContent = 'Links, settings & feedback · v3.6.0';
   titleWrap.appendChild(strong);
   titleWrap.appendChild(sub);
 
