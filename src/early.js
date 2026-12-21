@@ -1,17 +1,19 @@
 /*
- * BTU QISPOS Enhancer — Early Theme & State Applier (document_start)
+ * BTU Portal Enhancer v4.0 — Early Theme & Independent Portal Flags (document_start)
  * Strictly 100% local: reads ONLY non-sensitive UI preference flags from chrome.storage.local.
- * Zero network requests, zero access to personal or academic data.
  */
 (() => {
   'use strict';
 
   const DEFAULTS = {
     enabled: true,
-    theme: 'light', // 'light' | 'dark' | 'system'
-    density: 'comfortable', // 'comfortable' | 'compact'
+    theme: 'light',
+    density: 'comfortable',
     showTableSearch: true,
-    showSessionTimer: true
+    showSessionTimer: true,
+    mybtuEnabled: true,
+    mybtuTheme: 'light',
+    mybtuPrivacyMode: false
   };
 
   function resolveTheme(pref) {
@@ -28,40 +30,57 @@
     const root = document.documentElement;
     if (!root) return;
 
-    const enabled = prefs.enabled !== false;
     const path = (window.location && window.location.pathname) || '';
-    root.dataset.btuPortal = path.startsWith('/myBTU/') ? 'mybtu' : 'qispos';
-    root.dataset.btuEnhanced = enabled ? 'true' : 'false';
-    root.dataset.btuTheme = resolveTheme(prefs.theme);
-    root.dataset.btuThemePref = prefs.theme || 'light';
-    root.dataset.btuDensity = prefs.density === 'compact' ? 'compact' : 'comfortable';
-    root.dataset.btuTableSearch = prefs.showTableSearch === false ? 'false' : 'true';
-    root.dataset.btuSessionTimer = prefs.showSessionTimer === false ? 'false' : 'true';
+    const isMyBtu = path.startsWith('/myBTU/');
+    root.dataset.btuPortal = isMyBtu ? 'mybtu' : 'qispos';
+
+    if (isMyBtu) {
+      root.dataset.btuMybtuEnhanced = prefs.mybtuEnabled !== false ? 'true' : 'false';
+      root.dataset.btuMybtuPrivacy = prefs.mybtuPrivacyMode === true ? 'true' : 'false';
+      const resolvedMy = resolveTheme(prefs.mybtuTheme);
+      root.dataset.btuMybtuTheme = resolvedMy;
+      root.dataset.btuMybtuThemePref = prefs.mybtuTheme || 'light';
+      root.dataset.btuTheme = resolvedMy;
+    } else {
+      root.dataset.btuEnhanced = prefs.enabled !== false ? 'true' : 'false';
+      root.dataset.btuTheme = resolveTheme(prefs.theme);
+      root.dataset.btuThemePref = prefs.theme || 'light';
+      root.dataset.btuDensity = prefs.density === 'compact' ? 'compact' : 'comfortable';
+      root.dataset.btuTableSearch = prefs.showTableSearch === false ? 'false' : 'true';
+      root.dataset.btuSessionTimer = prefs.showSessionTimer === false ? 'false' : 'true';
+    }
   }
 
-  // Apply sensible defaults immediately to avoid unstyled flash.
   applyAttributes(DEFAULTS);
 
-  if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
-    chrome.storage.local.get(DEFAULTS, (stored) => {
-      if (chrome.runtime && chrome.runtime.lastError) return;
-      applyAttributes(stored || DEFAULTS);
-    });
-
-    chrome.storage.onChanged.addListener((changes, area) => {
-      if (area !== 'local') return;
+  try {
+    if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.id && chrome.storage && chrome.storage.local) {
       chrome.storage.local.get(DEFAULTS, (stored) => {
         if (chrome.runtime && chrome.runtime.lastError) return;
         applyAttributes(stored || DEFAULTS);
       });
-    });
+
+      chrome.storage.onChanged.addListener((changes, area) => {
+        if (area !== 'local') return;
+        try {
+          chrome.storage.local.get(DEFAULTS, (stored) => {
+            if (chrome.runtime && chrome.runtime.lastError) return;
+            applyAttributes(stored || DEFAULTS);
+          });
+        } catch {
+          // Ignore stale context after extension reload.
+        }
+      });
+    }
+  } catch {
+    // Ignore stale context.
   }
 
   if (window.matchMedia) {
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const onSchemeChange = () => {
       const root = document.documentElement;
-      if (root && root.dataset.btuThemePref === 'system') {
+      if (root && root.dataset.btuPortal === 'qispos' && root.dataset.btuThemePref === 'system') {
         root.dataset.btuTheme = mq.matches ? 'dark' : 'light';
       }
     };
@@ -70,4 +89,3 @@
     }
   }
 })();
-

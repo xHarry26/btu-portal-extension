@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "BTU Portal Enhancer",
-  "version": "3.7.0",
-  "description": "Modern UI redesign for BTU Cottbus-Senftenberg QISPOS 11 + floating BTU Hub popover on myBTU. CAS login excluded.",
+  "version": "4.5.5",
+  "description": "Master extension with completely isolated modules for BTU Cottbus-Senftenberg QISPOS 11 and myBTU HISinOne. CAS login excluded.",
   "permissions": [
     "storage"
   ],
@@ -51,13 +51,11 @@
       "matches": [
         "https://www.b-tu.de/myBTU/*"
       ],
-      "exclude_matches": [
-        "https://www.b-tu.de/myBTU/pages/cm/stu/onlineRequest/*"
-      ],
       "js": [
         "src/early.js"
       ],
       "css": [
+        "src/mybtu/mybtu.css",
         "src/shared/hub.css"
       ],
       "run_at": "document_start"
@@ -66,10 +64,8 @@
       "matches": [
         "https://www.b-tu.de/myBTU/*"
       ],
-      "exclude_matches": [
-        "https://www.b-tu.de/myBTU/pages/cm/stu/onlineRequest/*"
-      ],
       "js": [
+        "src/mybtu/mybtu.js",
         "src/shared/hub.js"
       ],
       "run_at": "document_idle"

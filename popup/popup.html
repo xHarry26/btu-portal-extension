@@ -1,61 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BTU QISPOS Enhancer</title>
+  <title>BTU Portal Enhancer</title>
   <link rel="stylesheet" href="popup.css">
 </head>
-
 <body>
   <header class="header">
     <div class="brand">
       <span class="badge">BTU</span>
       <div>
         <h1>Portal Enhancer</h1>
-        <p class="subtitle">QISPOS 11 &amp; myBTU</p>
+        <p class="subtitle">Master Extension · v4.5.0</p>
       </div>
     </div>
-    <label class="switch" title="Enable or disable enhanced UI">
-      <input type="checkbox" id="enabledToggle" checked>
-      <span class="slider"></span>
-    </label>
   </header>
 
   <main class="content">
     <section class="section">
-      <label class="section-label">Appearance</label>
-      <div class="segmented" role="radiogroup" aria-label="Theme">
+      <label class="section-label">QISPOS 11 (Exams &amp; Grades)</label>
+      <div class="toggles">
+        <label class="row-toggle">
+          <span>Enable QISPOS redesign</span>
+          <input type="checkbox" id="enabledToggle" checked>
+        </label>
+        <label class="row-toggle">
+          <span>Local search bar</span>
+          <input type="checkbox" id="tableSearchToggle" checked>
+        </label>
+        <label class="row-toggle">
+          <span>Session idle timer</span>
+          <input type="checkbox" id="sessionTimerToggle" checked>
+        </label>
+      </div>
+      <div class="segmented" role="radiogroup" aria-label="QISPOS Theme">
         <button type="button" class="seg-btn" data-theme="light">Light</button>
         <button type="button" class="seg-btn" data-theme="dark">Dark</button>
         <button type="button" class="seg-btn" data-theme="system">System</button>
       </div>
-    </section>
-
-    <section class="section">
-      <label class="section-label">Table Density</label>
       <div class="segmented" role="radiogroup" aria-label="Table Density">
         <button type="button" class="seg-btn" data-density="comfortable">Comfortable</button>
         <button type="button" class="seg-btn" data-density="compact">Compact</button>
       </div>
     </section>
 
-    <section class="section toggles">
-      <label class="row-toggle">
-        <span>Local table search bar</span>
-        <input type="checkbox" id="tableSearchToggle" checked>
-      </label>
-      <label class="row-toggle">
-        <span>Session idle timer</span>
-        <input type="checkbox" id="sessionTimerToggle" checked>
-      </label>
+    <section class="section">
+      <label class="section-label">myBTU (HISinOne)</label>
+      <div class="toggles">
+        <label class="row-toggle">
+          <span>Enable myBTU enhancements</span>
+          <input type="checkbox" id="mybtuEnabledToggle" checked>
+        </label>
+        <label class="row-toggle">
+          <span>Blur Student ID Card</span>
+          <input type="checkbox" id="mybtuPrivacyToggle">
+        </label>
+      </div>
+      <div class="segmented" role="radiogroup" aria-label="myBTU Theme">
+        <button type="button" class="seg-btn" data-mybtu-theme="light">Light</button>
+        <button type="button" class="seg-btn" data-mybtu-theme="dark">Dark</button>
+        <button type="button" class="seg-btn" data-mybtu-theme="system">System</button>
+      </div>
     </section>
 
     <footer class="about-footer">
       <div class="about-meta">
         <span>Developed by <strong>Shazim Ali Mughal</strong></span>
-        <span class="version-pill">v3.7.0</span>
+        <span class="version-pill">v4.5.0</span>
       </div>
       <div class="about-links">
         <a href="https://github.com/xHarry26/btu-portal-extension/issues" target="_blank"
@@ -68,5 +80,4 @@
 
   <script src="popup.js"></script>
 </body>
-
 </html>

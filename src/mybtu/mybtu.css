@@ -1,0 +1,1266 @@
+/* ==========================================================================
+   BTU Portal Enhancer v4.1 — Isolated myBTU HISinOne Stylesheet (/myBTU/*)
+   Namespace: .btu-his-* & html[data-btu-mybtu-enhanced="true"]
+   Cohesive BTU Navy/Blue aesthetic matching QISPOS 11 (sharper 3-6px radii).
+   100% isolated from /qispos11/* — zero cross-portal CSS interference.
+   ========================================================================== */
+
+/* Cleanly hide ALL injected myBTU DOM elements whenever the user toggles myBTU OFF */
+html[data-btu-mybtu-enhanced="false"] .btu-his-dashboard,
+html[data-btu-mybtu-enhanced="false"] .btu-his-ql-sub,
+html[data-btu-mybtu-enhanced="false"] .btu-his-privacy-bar,
+html[data-btu-mybtu-enhanced="false"] .btu-his-pdf-pill,
+html[data-btu-mybtu-enhanced="false"] .btu-his-palette-backdrop,
+html[data-btu-mybtu-enhanced="false"] .btu-his-credit {
+  display: none !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] {
+  --his-navy: #002e54;
+  --his-blue: #0066b3;
+  --his-blue-hover: #004f8c;
+  --his-blue-soft: #eaf3fc;
+  --his-blue-border: #bfdbfe;
+  --his-crimson: #af193f;
+  --his-crimson-soft: #fff1f2;
+  --his-crimson-border: #fecdd3;
+  --his-ok-bg: #ecfdf5;
+  --his-ok-border: #a7f3d0;
+  --his-ok-text: #065f46;
+  --his-warn-bg: #fffbeb;
+  --his-warn-border: #fde68a;
+  --his-warn-text: #92400e;
+
+  --his-bg: #f3f6fb;
+  --his-surface: #ffffff;
+  --his-surface-subtle: #f8fafc;
+  --his-surface-hover: #eff5fc;
+  --his-border: #dce4ee;
+  --his-border-strong: #c4d1e0;
+  --his-text: #0f172a;
+  --his-text-secondary: #334155;
+  --his-muted: #64748b;
+
+  --his-radius-sm: 2px;
+  --his-radius-md: 4px;
+  --his-radius-lg: 5px;
+  --his-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --his-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --his-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Open Sans", Roboto, sans-serif;
+}
+
+/* ---------- Base Page Canvas & Typography ---------- */
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] body {
+  background: var(--his-bg) !important;
+  color: var(--his-text) !important;
+  font-family: var(--his-font) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] main h1,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="main"] h1 {
+  font-family: var(--his-font) !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  color: var(--his-text) !important;
+  letter-spacing: -0.02em !important;
+  margin: 4px 0 14px !important;
+}
+
+/* Header polish (static & non-overlapping) */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="banner"] {
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.07) !important;
+  border-bottom: 1px solid var(--his-border) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="banner"] input[type="text"],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="banner"] input[type="search"] {
+  border-radius: var(--his-radius-sm) !important;
+  border: 1px solid var(--his-border-strong) !important;
+  padding-left: 30px !important;
+  background-color: var(--his-surface-subtle) !important;
+}
+
+/* Modern crisp portlets / boxes */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .box,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .portlet,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .ui-panel {
+  border-radius: var(--his-radius-md) !important;
+  border: 1px solid var(--his-border) !important;
+  box-shadow: var(--his-shadow) !important;
+  background: var(--his-surface) !important;
+}
+
+/* Box headers across Student Service sub-pages */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .box_title,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .boxHeader,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .ui-panel-titlebar,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .ui-widget-header {
+  background: var(--his-surface-subtle) !important;
+  border-bottom: 1px solid var(--his-border) !important;
+  color: var(--his-text) !important;
+  font-weight: 700 !important;
+  font-size: 13.5px !important;
+  padding: 9px 14px !important;
+}
+
+/* ---------- Replace Harsh Solid Green/Orange Quicklinks Tiles ---------- */
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] a.btu-his-ql-card {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  flex: none !important;
+  box-sizing: border-box !important;
+  min-height: 62px !important;
+  padding: 11px 14px !important;
+  background: var(--his-surface-subtle) !important;
+  background-image: none !important;
+  border: 1px solid var(--his-border) !important;
+  border-left: 3.5px solid var(--his-blue) !important;
+  border-radius: var(--his-radius-sm) !important;
+  color: var(--his-text) !important;
+  font-family: var(--his-font) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transition: border-color 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] a.btu-his-ql-card * {
+  position: static !important;
+  float: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  height: auto !important;
+  line-height: 1.3 !important;
+  text-align: left !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] a.btu-his-ql-card:hover {
+  background: var(--his-surface-hover) !important;
+  border-color: var(--his-blue) !important;
+  box-shadow: var(--his-shadow-hover) !important;
+  color: var(--his-blue-hover) !important;
+  text-decoration: none !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] a[href*="onlineRequestMenu-flow"].btu-his-ql-card {
+  border-left-color: var(--his-crimson) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-ql-sub {
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  color: var(--his-muted) !important;
+}
+
+/* ==========================================================================
+   IMG 1: COMPACT COLLAPSIBLE "ALL myBTU SERVICES" BAR
+   ========================================================================== */
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-dashboard {
+  margin-top: 10px;
+  background: var(--his-surface);
+  border: 1px solid var(--his-border);
+  border-radius: var(--his-radius-md);
+  box-shadow: var(--his-shadow);
+  font-family: var(--his-font);
+  overflow: hidden;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-dash-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 14px;
+  background: var(--his-surface-subtle);
+  cursor: pointer;
+  user-select: none;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-dash-head:hover {
+  background: var(--his-surface-hover);
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-dash-head-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-dash-chevron {
+  display: inline-block;
+  font-size: 11px;
+  color: var(--his-muted);
+  transition: transform 0.14s ease;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-dashboard.is-open .btu-his-dash-chevron {
+  transform: rotate(90deg);
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-dash-title {
+  margin: 0 !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: var(--his-text) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-dash-count {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--his-blue-soft);
+  border: 1px solid var(--his-blue-border);
+  color: var(--his-blue);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-dash-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-kbd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--his-radius-sm);
+  border: 1px solid var(--his-border-strong);
+  background: var(--his-surface);
+  color: var(--his-muted);
+  font-family: var(--his-font);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-kbd-btn:hover {
+  background: var(--his-blue-soft);
+  border-color: var(--his-blue);
+  color: var(--his-blue);
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-dash-body {
+  padding: 12px 14px;
+  border-top: 1px solid var(--his-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-dashboard:not(.is-open) .btu-his-dash-body {
+  display: none !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-group-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--his-muted);
+  margin: 0 0 5px;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@media (max-width: 960px) {
+  html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] a.btu-his-sc {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  padding: 6px 10px !important;
+  border-radius: var(--his-radius-sm) !important;
+  border: 1px solid var(--his-border) !important;
+  background: var(--his-surface-subtle) !important;
+  color: var(--his-text) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  line-height: 1.25 !important;
+  transition: background-color 0.12s ease, border-color 0.12s ease !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] a.btu-his-sc:hover {
+  background: var(--his-surface-hover) !important;
+  border-color: var(--his-blue-border) !important;
+  color: var(--his-blue) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-sc-arrow {
+  font-size: 11px;
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   IMGS 2–7: STUDENT SERVICE TABS, TABLES, CARDS, BILLS, CERTIFICATES, CONSENT
+   ========================================================================== */
+
+/* Status banner ("Re-registered for Wintersemester...") */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-status-banner {
+  background: linear-gradient(90deg, var(--his-navy), var(--his-blue)) !important;
+  color: #ffffff !important;
+  border-radius: var(--his-radius-sm) !important;
+  padding: 7px 14px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  box-shadow: var(--his-shadow) !important;
+}
+
+/* Modern Underline Tabs (replacing harsh solid cyan tab buttons!) */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-tab-strip {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 4px !important;
+  border-bottom: 1px solid var(--his-border-strong) !important;
+  padding: 0 2px !important;
+  margin: 12px 0 14px !important;
+  background: transparent !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-tab-btn,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-tab-btn:link,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-tab-btn:visited {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 9px 14px !important;
+  margin: 0 0 -1px !important;
+  border: 1px solid transparent !important;
+  border-bottom: 2.5px solid transparent !important;
+  border-radius: var(--his-radius-sm) var(--his-radius-sm) 0 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--his-text-secondary) !important;
+  font-family: var(--his-font) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transition: color 0.12s ease, background-color 0.12s ease, border-color 0.12s ease !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-tab-btn:hover {
+  background: var(--his-surface-hover) !important;
+  color: var(--his-text) !important;
+  text-decoration: none !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-tab-btn.is-active-tab,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-tab-btn.is-active-tab:hover {
+  background: var(--his-surface) !important;
+  color: var(--his-blue) !important;
+  border-color: var(--his-border) var(--his-border) var(--his-blue) !important;
+  border-bottom: 2.5px solid var(--his-blue) !important;
+}
+
+/* Modern Action Buttons (Leave of Absence, Exmatriculation, Part-time, Upload, Refund) */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] main .btu-his-action-btn,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] main .btu-his-action-btn *,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="main"] .btu-his-action-btn,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="main"] .btu-his-action-btn * {
+  color: inherit !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] main a.btu-his-action-btn,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] main button.btu-his-action-btn,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] main input[type="submit"].btu-his-action-btn,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="main"] a.btu-his-action-btn,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="main"] button.btu-his-action-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 8px 14px !important;
+  border-radius: var(--his-radius-sm) !important;
+  border: 1px solid var(--his-border-strong) !important;
+  background: var(--his-surface) !important;
+  background-image: none !important;
+  color: var(--his-text) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05) !important;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] main .btu-his-action-btn:hover {
+  background: var(--his-blue-soft) !important;
+  border-color: var(--his-blue) !important;
+  color: var(--his-blue-hover) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] main .btu-his-action-btn--primary {
+  background: var(--his-navy) !important;
+  border-color: var(--his-navy) !important;
+  color: #ffffff !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] main .btu-his-action-btn--primary:hover {
+  background: var(--his-blue) !important;
+  border-color: var(--his-blue) !important;
+  color: #ffffff !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] main .btu-his-action-btn--danger:hover {
+  background: var(--his-crimson-soft) !important;
+  border-color: var(--his-crimson-border) !important;
+  color: var(--his-crimson) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-contact-card img,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-contact-card .btu-his-photo-frame {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+/* Clean Tables across Study Programmes & Bills and Payments */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] main table,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="main"] table {
+  border-collapse: collapse !important;
+  border: 1px solid var(--his-border) !important;
+  border-radius: var(--his-radius-sm) !important;
+  overflow: hidden;
+  font-family: var(--his-font) !important;
+  font-size: 13px !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] main th,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="main"] th {
+  background: #f1f5f9 !important;
+  color: var(--his-text) !important;
+  font-weight: 700 !important;
+  padding: 9px 12px !important;
+  border-bottom: 1.5px solid var(--his-border-strong) !important;
+  text-align: left !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] main td,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="main"] td {
+  padding: 9px 12px !important;
+  border-bottom: 1px solid var(--his-border) !important;
+  color: var(--his-text) !important;
+  background: var(--his-surface) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] main tbody tr:nth-child(even) td,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="main"] tbody tr:nth-child(even) td {
+  background: #fafcfe !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] main tbody tr:hover td,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="main"] tbody tr:hover td {
+  background: var(--his-surface-hover) !important;
+}
+
+/* Img 3: Pictures tab photo frame & info notes */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-photo-frame {
+  border: 1px solid var(--his-border-strong) !important;
+  border-radius: var(--his-radius-md) !important;
+  padding: 5px !important;
+  background: #ffffff !important;
+  box-shadow: var(--his-shadow) !important;
+}
+
+/* Img 4: Contact Data cards — remove ALL inner scrollbars & give crisp elevation */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-contact-card,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-contact-card * {
+  max-height: none !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-contact-card,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-contact-card div,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-contact-card section,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-contact-card ul {
+  overflow: visible !important;
+  overflow-y: visible !important;
+  height: auto !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-contact-card {
+  border: 1px solid var(--his-border) !important;
+  border-top: 3px solid var(--his-blue) !important;
+  border-radius: var(--his-radius-md) !important;
+  box-shadow: var(--his-shadow) !important;
+  background: var(--his-surface) !important;
+  padding-bottom: 12px !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-contact-card .box_title,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-contact-card .boxHeader {
+  background: var(--his-blue-soft) !important;
+  color: var(--his-navy) !important;
+  border-bottom: 1px solid var(--his-blue-border) !important;
+  padding: 9px 12px !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-ql-wrap {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+  overflow-y: visible !important;
+  max-height: none !important;
+  height: auto !important;
+}
+
+@media (max-width: 640px) {
+  html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-ql-wrap {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-ql-wrap>*,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-ql-wrap a.btu-his-ql-card {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-dashboard {
+  width: 100% !important;
+  flex: 1 0 100% !important;
+  grid-column: 1 / -1 !important;
+  box-sizing: border-box !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-ql-portlet,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-ql-portlet>div {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Img 5: Bills and Payments subtle semantic accents */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-invoice-unpaid {
+  border-left: 3.5px solid #d97706 !important;
+  background: var(--his-warn-bg) !important;
+  color: var(--his-warn-text) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-invoice-paid {
+  border-left: 3.5px solid #059669 !important;
+  background: var(--his-ok-bg) !important;
+  color: var(--his-ok-text) !important;
+}
+
+/* Img 6: Notices / Certificates — sleek downloadable file card UI */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-pdf-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)) !important;
+  gap: 8px !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 8px 0 0 !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-pdf-grid>li {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] a.btu-his-pdf-row,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] button.btu-his-pdf-row {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 11px 13px !important;
+  margin: 0 !important;
+  border-radius: var(--his-radius-sm) !important;
+  border: 1px solid var(--his-border) !important;
+  border-left: 3.5px solid var(--his-crimson) !important;
+  background: var(--his-surface-subtle) !important;
+  color: var(--his-text) !important;
+  font-family: var(--his-font) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  text-align: left !important;
+  text-decoration: none !important;
+  line-height: 1.3 !important;
+  cursor: pointer !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+  transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.1s ease !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] a.btu-his-pdf-row:hover,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] button.btu-his-pdf-row:hover {
+  background: var(--his-surface-hover) !important;
+  border-color: var(--his-blue) !important;
+  border-left-color: var(--his-crimson) !important;
+  color: var(--his-blue-hover) !important;
+  transform: translateY(-1px);
+  text-decoration: none !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-pdf-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-pdf-pill {
+  padding: 2px 7px;
+  border-radius: var(--his-radius-sm);
+  background: var(--his-crimson-soft);
+  border: 1px solid var(--his-crimson-border);
+  color: var(--his-crimson);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+}
+
+/* Img 7: Personal agreements consent radio cards */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-consent-opt {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 10px 14px !important;
+  margin: 6px 0 !important;
+  border-radius: var(--his-radius-sm) !important;
+  border: 1px solid var(--his-border-strong) !important;
+  background: var(--his-surface-subtle) !important;
+  cursor: pointer !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: var(--his-text) !important;
+  transition: background-color 0.12s ease, border-color 0.12s ease !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-consent-opt:hover {
+  background: var(--his-surface-hover) !important;
+  border-color: var(--his-blue) !important;
+}
+
+/* ---------- Elegant & Simple Student ID Card + Privacy Mode ---------- */
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-id-portlet {
+  border-radius: var(--his-radius-md) !important;
+  border: 1px solid var(--his-border) !important;
+  border-top: 3px solid var(--his-navy) !important;
+  background: linear-gradient(155deg, #ffffff 0%, #f4f8fc 100%) !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06) !important;
+  overflow: hidden !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-id-card-body {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-family: var(--his-font) !important;
+  color: var(--his-text) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-id-card-body>div,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-id-card-body .box,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-id-card-body [class*="card" i],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-id-card-body [class*="studentId" i] {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-id-card-body table,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-id-card-body tr,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-id-card-body td,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-id-card-body th {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-id-photo {
+  border-radius: var(--his-radius-md) !important;
+  border: 1px solid var(--his-border-strong) !important;
+  padding: 2px !important;
+  background: var(--his-surface) !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-id-valid-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  padding: 4px 12px !important;
+  border-radius: 999px !important;
+  background: var(--his-ok-bg) !important;
+  border: 1px solid var(--his-ok-border) !important;
+  color: var(--his-ok-text) !important;
+  font-family: var(--his-font) !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  box-shadow: none !important;
+  min-width: auto !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-id-valid-badge * {
+  color: var(--his-ok-text) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-id-enrolled-bar {
+  background: var(--his-surface) !important;
+  border: 1px solid var(--his-border) !important;
+  border-radius: var(--his-radius-sm) !important;
+  box-shadow: none !important;
+  padding: 9px 12px !important;
+  font-size: 12.5px !important;
+  color: var(--his-text-secondary) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-privacy-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 8px 12px 0;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-privacy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--his-radius-sm);
+  border: 1px solid var(--his-border-strong);
+  background: var(--his-surface);
+  color: var(--his-muted);
+  font-family: var(--his-font);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-privacy-btn:hover {
+  background: var(--his-surface-hover);
+  color: var(--his-text);
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-privacy="true"] .btu-his-id-card-body {
+  filter: blur(8px);
+  user-select: none;
+  transition: filter 0.16s ease;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-privacy="true"] .btu-his-id-card-body:hover {
+  filter: blur(0px);
+}
+
+/* ---------- Quick Jump Palette (Ctrl+K) ---------- */
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-palette-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 80px 16px 24px;
+  font-family: var(--his-font);
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-palette-backdrop[hidden] {
+  display: none !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-palette {
+  width: 520px;
+  max-width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--his-border-strong);
+  border-radius: var(--his-radius-md);
+  box-shadow: 0 22px 60px rgba(15, 23, 42, 0.28);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-palette-input {
+  width: 100%;
+  padding: 13px 16px;
+  border: none;
+  border-bottom: 1px solid var(--his-border);
+  font-family: var(--his-font);
+  font-size: 14px;
+  color: var(--his-text);
+  outline: none;
+  background: #ffffff;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-palette-list {
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] a.btu-his-palette-item {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 9px 12px !important;
+  border-radius: var(--his-radius-sm) !important;
+  color: var(--his-text) !important;
+  text-decoration: none !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] a.btu-his-palette-item:hover {
+  background: var(--his-blue-soft) !important;
+  color: var(--his-blue-hover) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-palette-cat {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--his-muted);
+  white-space: nowrap;
+}
+
+/* ---------- Hide Clutter & Subtle Footer Credit ---------- */
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-hidden {
+  display: none !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-credit {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 10px 16px;
+  margin-top: 12px;
+  border-top: 1px solid var(--his-border);
+  background: var(--his-surface);
+  color: var(--his-muted);
+  font-family: var(--his-font);
+  font-size: 11.5px;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-credit a {
+  color: var(--his-blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-credit a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   INDEPENDENT myBTU DARK MODE (html[data-btu-mybtu-theme="dark"])
+   Matching deep obsidian palette from QISPOS 11. Zero white-on-white leaks!
+   ========================================================================== */
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] {
+  --his-navy: #070e1a;
+  --his-blue: #3b9eff;
+  --his-blue-hover: #7cc4ff;
+  --his-blue-soft: rgba(59, 158, 255, 0.14);
+  --his-blue-border: rgba(59, 158, 255, 0.34);
+  --his-crimson: #fb7185;
+  --his-crimson-soft: rgba(244, 63, 94, 0.14);
+  --his-crimson-border: rgba(244, 63, 94, 0.34);
+  --his-ok-bg: rgba(16, 185, 129, 0.16);
+  --his-ok-border: rgba(16, 185, 129, 0.36);
+  --his-ok-text: #6ee7b7;
+  --his-warn-bg: rgba(245, 158, 11, 0.16);
+  --his-warn-border: rgba(245, 158, 11, 0.36);
+  --his-warn-text: #fde68a;
+
+  --his-bg: #06090f;
+  --his-surface: #0d131f;
+  --his-surface-subtle: #121a29;
+  --his-surface-hover: #182336;
+  --his-border: #1e293b;
+  --his-border-strong: #2d3e56;
+  --his-text: #f1f5f9;
+  --his-text-secondary: #cbd5e1;
+  --his-muted: #94a3b8;
+  color-scheme: dark;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="banner"],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="complementary"],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] footer {
+  background: var(--his-surface) !important;
+  color: var(--his-text) !important;
+  border-color: var(--his-border) !important;
+}
+
+/* Header bar: crisp light text on dark header, dark text ONLY inside light utility pill */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="banner"] button,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="banner"] a {
+  color: #f1f5f9 !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="banner"] .user_menu *,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="banner"] [class*="user"] button,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="banner"] [class*="user"] a {
+  color: #0f172a !important;
+}
+
+/* Remove bright white padding frames wrapping Study Programmes / Personal Data */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main>form,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="main"]>form,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main .box,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main .box_content,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main .tab_content,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main [class*="tabContent"],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main [class*="content_area"],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main [class*="panelContent"],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main [class*="cardBody"] {
+  background: var(--his-surface) !important;
+  border-color: var(--his-border) !important;
+}
+
+/* Fix dark-on-dark collapsible headers (Personal Data, Study Programmes, Master...) */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main [class*="header"],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main [class*="header"] *,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main [class*="Header"],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main [class*="Header"] *,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main [class*="title"],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main [class*="title"] *,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main [class*="caption"] * {
+  color: #f1f5f9 !important;
+}
+
+/* Fix white active tab box in dark mode */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main [role="tab"],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main .active,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main .ui-state-active,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main .ui-tabs-selected,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main [aria-selected="true"] {
+  background: var(--his-surface-subtle) !important;
+  color: var(--his-blue-hover) !important;
+  border-color: var(--his-border) !important;
+}
+
+/* Fix cream breadcrumb bar ("You are here: Home > My Studies >") */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .breadcrumb,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [class*="breadcrumb"],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] nav[aria-label*="bread" i],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .breadcrumbContainer,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] #breadcrumb {
+  background: var(--his-surface) !important;
+  color: var(--his-text-secondary) !important;
+  border-bottom: 1px solid var(--his-border) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .breadcrumb *,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [class*="breadcrumb"] * {
+  color: var(--his-text-secondary) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .breadcrumb a,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [class*="breadcrumb"] a {
+  color: var(--his-blue-hover) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="main"] {
+  background: var(--his-bg) !important;
+  color: var(--his-text) !important;
+}
+
+/* Force crisp dark surfaces + light text across ALL Student Service boxes/headers/tabs */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main div:not(.btu-his-id-card-body):not([class*="idCard"]):not([class*="studentId"]):not(.btu-his-status-banner):not(.btu-his-invoice-unpaid):not(.btu-his-invoice-paid),
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main section,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main fieldset {
+  border-color: var(--his-border) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .box,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .box_content,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .boxContent,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .box_title,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .boxHeader,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .portlet,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-panel,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-panel-titlebar,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-panel-content,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-widget-content,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-widget-header,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-accordion-header,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .btu-his-contact-card,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .btu-his-palette,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .btu-his-palette-input,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main .box>*,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main .portlet>* {
+  background: var(--his-surface) !important;
+  color: var(--his-text) !important;
+  border-color: var(--his-border) !important;
+}
+
+/* Fix dark-on-dark headings inside collapsible bars (Personal Data, Study Programmes, Master...) */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main .box_title *,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main .boxHeader *,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main .ui-panel-titlebar *,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main .ui-widget-header *,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main h1,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main h2,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main h3,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main h4,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main p,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main li,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main label,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main caption,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main legend,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main span:not(.btu-his-pdf-pill):not(.btu-his-dash-count) {
+  color: var(--his-text) !important;
+}
+
+/* Fix active tab white background box in dark mode */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .btu-his-tab-btn.is-active-tab,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .btu-his-tab-btn.is-active-tab:hover {
+  background: var(--his-surface-subtle) !important;
+  color: var(--his-blue-hover) !important;
+  border-color: var(--his-border) var(--his-border) var(--his-blue) !important;
+}
+
+/* Fix solid light-gray table header row in dark mode (Subject / Study semester / etc.) */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main thead,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main thead tr,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main th,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main th *,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="main"] th,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="main"] th * {
+  background: #141e2e !important;
+  color: #f1f5f9 !important;
+  border-color: var(--his-border-strong) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main table tbody tr,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main table tbody tr[class],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main td,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main table tbody tr[class] td,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="main"] td {
+  background: var(--his-surface) !important;
+  background-color: var(--his-surface) !important;
+  color: var(--his-text) !important;
+  border-color: var(--his-border) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main table tbody tr:nth-child(even),
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main table tbody tr:nth-child(even) td,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main table tbody tr.ui-datatable-odd td {
+  background: var(--his-surface-subtle) !important;
+  background-color: var(--his-surface-subtle) !important;
+  color: var(--his-text) !important;
+}
+
+/* Dark form inputs & readable warning/info alerts in Dark Mode (e.g. Verify E-mail) */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main input[type="text"],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main input[type="email"],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main input[type="search"],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main input[type="password"],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main select,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main textarea {
+  background: var(--his-surface-subtle) !important;
+  background-color: var(--his-surface-subtle) !important;
+  color: var(--his-text) !important;
+  border: 1px solid var(--his-border-strong) !important;
+  border-radius: var(--his-radius-sm) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main [class*="warn" i],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main [class*="warn" i] * {
+  color: #fde68a !important;
+}
+
+/* Online Request cards (Leave of Absence, Exmatriculation, etc.) in Dark Mode */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main a[href*="onlineRequest" i],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main button[id*="onlineRequest" i] {
+  background: var(--his-surface) !important;
+  border-color: var(--his-border) !important;
+  color: var(--his-text) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main a[href*="onlineRequest" i]:hover,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main button[id*="onlineRequest" i]:hover {
+  background: var(--his-surface-hover) !important;
+  border-color: var(--his-blue) !important;
+}
+
+/* Runtime-detected dark surfaces & dark ink inside myBTU (fixes ALL HISinOne wrappers!) */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .btu-his-auto-dark-bg {
+  background: var(--his-surface) !important;
+  background-color: var(--his-surface) !important;
+  border-color: var(--his-border) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .btu-his-auto-dark-fg {
+  color: #f1f5f9 !important;
+}
+
+/* Darken the top-right utility pill in the banner (SM, bell, 30, logout) without breaking popups */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .btu-his-banner-light-box {
+  background: var(--his-surface-subtle) !important;
+  background-color: var(--his-surface-subtle) !important;
+  border: 1px solid var(--his-border) !important;
+  border-radius: var(--his-radius-md) !important;
+  color: #f1f5f9 !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .btu-his-banner-light-box>a,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .btu-his-banner-light-box>button,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .btu-his-banner-light-box>span {
+  color: #f1f5f9 !important;
+}
+
+/* Solid dark background & crisp less-rounded polish for HISinOne modals, dialogs & SM user popup */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette),
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .ui-dialog,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .ui-overlaypanel,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="banner"] [class*="dialog" i],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="banner"] [class*="popup" i],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="banner"] [class*="overlay" i],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="banner"] [class*="modal" i] {
+  border-radius: var(--his-radius-md) !important;
+  padding: 14px 16px !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette),
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-dialog,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-overlaypanel,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="banner"] [class*="dialog" i],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="banner"] [class*="popup" i],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="banner"] [class*="overlay" i],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="banner"] [class*="modal" i] {
+  background: var(--his-surface) !important;
+  background-color: var(--his-surface) !important;
+  color: var(--his-text) !important;
+  border: 1px solid var(--his-border-strong) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette) *,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-dialog *,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-overlaypanel * {
+  color: var(--his-text) !important;
+  border-color: var(--his-border) !important;
+}
+
+/* Remove white footer/divider bar inside SM popup & polish links + Close button */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette) hr,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette) div,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette) footer,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-dialog .ui-dialog-footer,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-dialog .ui-dialog-buttonpane {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: var(--his-border) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette) a {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 5px 8px !important;
+  border-radius: var(--his-radius-sm) !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+  transition: background-color 0.12s ease !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette) a:hover {
+  background: var(--his-surface-hover) !important;
+  color: var(--his-blue-hover) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette) button,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette) input[type="button"],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette) input[type="submit"] {
+  border-radius: var(--his-radius-sm) !important;
+  background: var(--his-surface-subtle) !important;
+  border: 1px solid var(--his-border-strong) !important;
+  color: var(--his-text) !important;
+  font-weight: 600 !important;
+  padding: 6px 14px !important;
+  box-shadow: none !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette) button:hover {
+  background: var(--his-surface-hover) !important;
+  border-color: var(--his-blue) !important;
+}
+
+/* Elegant Dark Mode Student ID Card */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .btu-his-id-portlet {
+  background: linear-gradient(155deg, #0f1726 0%, #0b111d 100%) !important;
+  border: 1px solid #243247 !important;
+  border-top: 3px solid var(--his-blue) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .btu-his-id-card-body,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .btu-his-id-card-body * {
+  color: var(--his-text) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .btu-his-id-enrolled-bar {
+  background: var(--his-surface-subtle) !important;
+  border-color: var(--his-border) !important;
+  color: var(--his-text-secondary) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .btu-his-id-valid-badge,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .btu-his-id-valid-badge * {
+  color: var(--his-ok-text) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] img[src*="BTULogo_deutsch_grau"],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] img[src*="BTULogoStandardversion"] {
+  filter: invert(0.92) brightness(1.12) !important;
+}

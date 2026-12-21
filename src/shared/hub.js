@@ -21,17 +21,29 @@
     return htmlLang.startsWith('en') ? 'en' : 'de';
   }
 
+  function getExtVersion() {
+    try {
+      if (typeof chrome !== 'undefined' && chrome.runtime && typeof chrome.runtime.getManifest === 'function') {
+        return chrome.runtime.getManifest().version || '4.5.0';
+      }
+    } catch {
+      // Ignore invalidated extension context.
+    }
+    return '4.5.0';
+  }
+
+  const EXT_VERSION = getExtVersion();
   const HUB_LANG = detectHubLang();
   const HT =
     HUB_LANG === 'de'
       ? {
-          sub: 'Links, Einstellungen & Feedback · v3.7.0',
+          sub: `Links, Einstellungen & Feedback · v${EXT_VERSION}`,
           closeAria: 'BTU Hub schließen',
           tabLinks: 'BTU Links',
           tabSettings: 'Einstellungen',
           androidApp: 'Android App',
           iosApp: 'iOS App',
-          enableUi: 'Erweiterte UI aktivieren',
+          enableUi: 'QISPOS-Design aktivieren',
           appearance: 'QISPOS Design',
           light: 'Hell',
           dark: 'Dunkel',
@@ -41,17 +53,19 @@
           compact: 'Kompakt',
           searchBar: 'Lokale Suchleiste',
           sessionTimer: 'Sitzungs-Timer',
+          mybtuEnable: 'myBTU-Erweiterungen aktivieren',
+          mybtuPrivacy: 'Studierendenausweis verbergen',
           by: 'Entwickelt von Shazim Ali Mughal',
           feedback: 'Feature-Wunsch / Bug'
         }
       : {
-          sub: 'Links, settings & feedback · v3.7.0',
+          sub: `Links, settings & feedback · v${EXT_VERSION}`,
           closeAria: 'Close BTU Hub',
           tabLinks: 'BTU Links',
           tabSettings: 'Settings',
           androidApp: 'Android App',
           iosApp: 'iOS App',
-          enableUi: 'Enable Enhanced UI',
+          enableUi: 'Enable QISPOS redesign',
           appearance: 'QISPOS Appearance',
           light: 'Light',
           dark: 'Dark',
@@ -61,6 +75,8 @@
           compact: 'Compact',
           searchBar: 'Local search bar',
           sessionTimer: 'Session idle timer',
+          mybtuEnable: 'Enable myBTU enhancements',
+          mybtuPrivacy: 'Blur Student ID Card',
           by: 'Developed by Shazim Ali Mughal',
           feedback: 'Feature request / Bug'
         };
@@ -139,7 +155,10 @@
     theme: 'light',
     density: 'comfortable',
     showTableSearch: true,
-    showSessionTimer: true
+    showSessionTimer: true,
+    mybtuEnabled: true,
+    mybtuTheme: 'light',
+    mybtuPrivacyMode: false
   };
 
   const wrap = document.createElement('div');
@@ -276,6 +295,22 @@
     if ('enabled' in patch) {
       document.documentElement.dataset.btuEnhanced = patch.enabled ? 'true' : 'false';
     }
+    if ('mybtuEnabled' in patch) {
+      document.documentElement.dataset.btuMybtuEnhanced = patch.mybtuEnabled ? 'true' : 'false';
+    }
+    if ('mybtuPrivacyMode' in patch) {
+      document.documentElement.dataset.btuMybtuPrivacy = patch.mybtuPrivacyMode ? 'true' : 'false';
+    }
+    if ('mybtuTheme' in patch) {
+      document.documentElement.dataset.btuMybtuThemePref = patch.mybtuTheme;
+      const isDark =
+        patch.mybtuTheme === 'dark' ||
+        (patch.mybtuTheme === 'system' &&
+          window.matchMedia &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.btuMybtuTheme = isDark ? 'dark' : 'light';
+      document.documentElement.dataset.btuTheme = isDark ? 'dark' : 'light';
+    }
     if ('density' in patch) {
       document.documentElement.dataset.btuDensity = patch.density;
     }
@@ -339,7 +374,10 @@
     return { el: g, buttons };
   }
 
+  const isMyBtuPage = (window.location.pathname || '').startsWith('/myBTU/');
   const enabledRow = makeToggleRow(HT.enableUi, 'enabled');
+  const mybtuEnableRow = makeToggleRow(HT.mybtuEnable, 'mybtuEnabled');
+  const mybtuPrivacyRow = makeToggleRow(HT.mybtuPrivacy, 'mybtuPrivacyMode');
   const themeGroup = makeSegGroup(
     HT.appearance,
     [
@@ -360,11 +398,27 @@
   const searchRow = makeToggleRow(HT.searchBar, 'showTableSearch');
   const timerRow = makeToggleRow(HT.sessionTimer, 'showSessionTimer');
 
-  settingsList.appendChild(enabledRow.el);
-  settingsList.appendChild(themeGroup.el);
-  settingsList.appendChild(densityGroup.el);
-  settingsList.appendChild(searchRow.el);
-  settingsList.appendChild(timerRow.el);
+  const mybtuThemeGroup = makeSegGroup(
+    HUB_LANG === 'de' ? 'myBTU Design' : 'myBTU Appearance',
+    [
+      { label: HT.light, value: 'light' },
+      { label: HT.dark, value: 'dark' },
+      { label: HT.system, value: 'system' }
+    ],
+    'mybtuTheme'
+  );
+
+  if (isMyBtuPage) {
+    settingsList.appendChild(mybtuEnableRow.el);
+    settingsList.appendChild(mybtuThemeGroup.el);
+    settingsList.appendChild(mybtuPrivacyRow.el);
+  } else {
+    settingsList.appendChild(enabledRow.el);
+    settingsList.appendChild(themeGroup.el);
+    settingsList.appendChild(densityGroup.el);
+    settingsList.appendChild(searchRow.el);
+    settingsList.appendChild(timerRow.el);
+  }
   settingsPanel.appendChild(settingsList);
 
   function syncSettingsUi(prefs) {
@@ -372,11 +426,16 @@
     enabledRow.input.checked = p.enabled !== false;
     searchRow.input.checked = p.showTableSearch !== false;
     timerRow.input.checked = p.showSessionTimer !== false;
+    mybtuEnableRow.input.checked = p.mybtuEnabled !== false;
+    mybtuPrivacyRow.input.checked = p.mybtuPrivacyMode === true;
     for (const b of themeGroup.buttons) {
       b.classList.toggle('is-active', b.dataset.value === p.theme);
     }
     for (const b of densityGroup.buttons) {
       b.classList.toggle('is-active', b.dataset.value === p.density);
+    }
+    for (const b of mybtuThemeGroup.buttons) {
+      b.classList.toggle('is-active', b.dataset.value === p.mybtuTheme);
     }
   }
 
