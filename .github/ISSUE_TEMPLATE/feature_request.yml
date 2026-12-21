@@ -1,0 +1,38 @@
+name: Feature Request
+description: Suggest a UI improvement, new shortcut, or enhancement for QISPOS 11 or myBTU
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: portal
+    attributes:
+      label: Target Portal
+      options:
+        - QISPOS 11 (b-tu.de/qispos11)
+        - myBTU HISinOne (b-tu.de/myBTU)
+        - BTU Hub / Important Links
+        - General / Both Portals
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem or frustration does this solve?
+      placeholder: "In QISPOS / myBTU, I currently have to click through 4 pages to..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe how you'd like this feature to look or behave.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context / Mockups
+      description: Optional notes or redacted screenshots.

@@ -1,0 +1,73 @@
+name: Bug Report
+description: Report a visual glitch, broken layout, dark-mode contrast issue, or extension bug
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please **redact any personal details** (your name, Matrikelnummer, address, email, or `asi=` URL tokens) before attaching screenshots or links.
+
+  - type: dropdown
+    id: portal
+    attributes:
+      label: Affected Portal
+      options:
+        - QISPOS 11 (b-tu.de/qispos11)
+        - myBTU HISinOne (b-tu.de/myBTU)
+        - BTU Hub / Extension Popup
+        - Both Portals / General
+    validations:
+      required: true
+
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Theme Mode
+      options:
+        - Dark
+        - Light
+        - System
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Extension Version
+      description: Check chrome://extensions (e.g. 4.5.5)
+      placeholder: "4.5.5"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue and the page where it occurred (omit any `asi=` query tokens).
+      placeholder: "On Student Service → Bills and Payments in Dark Mode, the second table row is white..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open ...
+        2. Switch to Dark Mode
+        3. Click ...
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots (Redacted)
+      description: Paste screenshots if helpful — make sure personal info is blurred or cropped out.
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy Check
+      options:
+        - label: I confirmed that my screenshots and text contain no personal data (name, Matrikelnummer, address, or `asi=` session tokens).
+          required: true
