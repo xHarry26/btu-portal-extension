@@ -5,6 +5,15 @@
    100% isolated from /qispos11/* — zero cross-portal CSS interference.
    ========================================================================== */
 
+/* Zero-FOUC pre-paint hold until saved theme + initial DOM enhancements finish */
+html[data-btu-boot="1"] body {
+  opacity: 0 !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] body {
+  transition: opacity 0.08s ease-out;
+}
+
 /* Cleanly hide ALL injected myBTU DOM elements whenever the user toggles myBTU OFF */
 html[data-btu-mybtu-enhanced="false"] .btu-his-dashboard,
 html[data-btu-mybtu-enhanced="false"] .btu-his-ql-sub,
@@ -51,6 +60,7 @@ html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] {
 
 /* ---------- Base Page Canvas & Typography ---------- */
 
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"],
 html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] body {
   background: var(--his-bg) !important;
   color: var(--his-text) !important;
@@ -79,6 +89,41 @@ html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="banner"] in
   border: 1px solid var(--his-border-strong) !important;
   padding-left: 30px !important;
   background-color: var(--his-surface-subtle) !important;
+}
+
+/* Compact sleek header Login / Register button (replaces oversized HISinOne cyan block) */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="banner"] .btu-his-login-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 5px 12px !important;
+  height: auto !important;
+  min-height: 30px !important;
+  line-height: 1.2 !important;
+  border-radius: var(--his-radius-sm) !important;
+  background: var(--his-navy) !important;
+  border: 1px solid var(--his-navy) !important;
+  color: #ffffff !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  transition: background-color 0.12s ease, border-color 0.12s ease !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="banner"] .btu-his-login-btn:hover {
+  background: var(--his-blue) !important;
+  border-color: var(--his-blue) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="banner"] .btu-his-login-btn {
+  background: var(--his-surface-subtle) !important;
+  border-color: var(--his-border-strong) !important;
+  color: #f1f5f9 !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="banner"] .btu-his-login-btn:hover {
+  background: var(--his-surface-hover) !important;
+  border-color: var(--his-blue) !important;
 }
 
 /* Modern crisp portlets / boxes */
@@ -489,7 +534,7 @@ html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-photo-fra
   border: 1px solid var(--his-border-strong) !important;
   border-radius: var(--his-radius-md) !important;
   padding: 5px !important;
-  background: #ffffff !important;
+  background: var(--his-surface) !important;
   box-shadow: var(--his-shadow) !important;
 }
 
@@ -927,7 +972,7 @@ html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-the
   --his-border-strong: #2d3e56;
   --his-text: #f1f5f9;
   --his-text-secondary: #cbd5e1;
-  --his-muted: #94a3b8;
+  --his-muted: #a3b3c6;
   color-scheme: dark;
 }
 
@@ -1159,25 +1204,25 @@ html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-the
   color: #f1f5f9 !important;
 }
 
-/* Solid dark background & crisp less-rounded polish for HISinOne modals, dialogs & SM user popup */
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette),
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .ui-dialog,
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .ui-overlaypanel,
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="banner"] [class*="dialog" i],
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="banner"] [class*="popup" i],
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="banner"] [class*="overlay" i],
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="banner"] [class*="modal" i] {
+/* Solid dark background & crisp less-rounded polish for HISinOne modals, dialogs & SM user popup (never touches login/password dialogs!) */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette):not(:has(input[type="password"])),
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .ui-dialog:not(:has(input[type="password"])),
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .ui-overlaypanel:not(:has(input[type="password"])),
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="banner"] [class*="dialog" i]:not(:has(input[type="password"])),
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="banner"] [class*="popup" i]:not(:has(input[type="password"])),
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="banner"] [class*="overlay" i]:not(:has(input[type="password"])),
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="banner"] [class*="modal" i]:not(:has(input[type="password"])) {
   border-radius: var(--his-radius-md) !important;
   padding: 14px 16px !important;
 }
 
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette),
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-dialog,
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-overlaypanel,
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="banner"] [class*="dialog" i],
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="banner"] [class*="popup" i],
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="banner"] [class*="overlay" i],
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="banner"] [class*="modal" i] {
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette):not(:has(input[type="password"])),
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-dialog:not(:has(input[type="password"])),
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-overlaypanel:not(:has(input[type="password"])),
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="banner"] [class*="dialog" i]:not(:has(input[type="password"])),
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="banner"] [class*="popup" i]:not(:has(input[type="password"])),
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="banner"] [class*="overlay" i]:not(:has(input[type="password"])),
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="banner"] [class*="modal" i]:not(:has(input[type="password"])) {
   background: var(--his-surface) !important;
   background-color: var(--his-surface) !important;
   color: var(--his-text) !important;
@@ -1185,25 +1230,25 @@ html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-the
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55) !important;
 }
 
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette) *,
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-dialog *,
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-overlaypanel * {
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette):not(:has(input[type="password"])) *,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-dialog:not(:has(input[type="password"])) *,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-overlaypanel:not(:has(input[type="password"])) * {
   color: var(--his-text) !important;
   border-color: var(--his-border) !important;
 }
 
 /* Remove white footer/divider bar inside SM popup & polish links + Close button */
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette) hr,
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette) div,
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette) footer,
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-dialog .ui-dialog-footer,
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-dialog .ui-dialog-buttonpane {
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette):not(:has(input[type="password"])) hr,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette):not(:has(input[type="password"])) div,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette):not(:has(input[type="password"])) footer,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-dialog:not(:has(input[type="password"])) .ui-dialog-footer,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-dialog:not(:has(input[type="password"])) .ui-dialog-buttonpane {
   background: transparent !important;
   background-color: transparent !important;
   border-color: var(--his-border) !important;
 }
 
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette) a {
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette):not(:has(input[type="password"])) a {
   display: inline-flex !important;
   align-items: center !important;
   gap: 8px !important;
@@ -1214,14 +1259,14 @@ html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="dialog"]:no
   transition: background-color 0.12s ease !important;
 }
 
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette) a:hover {
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette):not(:has(input[type="password"])) a:hover {
   background: var(--his-surface-hover) !important;
   color: var(--his-blue-hover) !important;
 }
 
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette) button,
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette) input[type="button"],
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette) input[type="submit"] {
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette):not(:has(input[type="password"])) button,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette):not(:has(input[type="password"])) input[type="button"],
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette):not(:has(input[type="password"])) input[type="submit"] {
   border-radius: var(--his-radius-sm) !important;
   background: var(--his-surface-subtle) !important;
   border: 1px solid var(--his-border-strong) !important;
@@ -1231,9 +1276,35 @@ html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="dialog"]:no
   box-shadow: none !important;
 }
 
-html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette) button:hover {
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] [role="dialog"]:not(.btu-popover):not(.btu-his-palette):not(:has(input[type="password"])) button:hover {
   background: var(--his-surface-hover) !important;
   border-color: var(--his-blue) !important;
+}
+
+/* Dark Mode color-only polish for Registration/Login modal (removes white outer frame & unreadable headings without touching button layout!) */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="dialog"]:has(input[type="password"]),
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-dialog:has(input[type="password"]) {
+  background: var(--his-surface) !important;
+  background-color: var(--his-surface) !important;
+  border: 1px solid var(--his-border-strong) !important;
+  border-radius: var(--his-radius-md) !important;
+  color: var(--his-text) !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="dialog"]:has(input[type="password"]) h1,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="dialog"]:has(input[type="password"]) h2,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="dialog"]:has(input[type="password"]) h3,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="dialog"]:has(input[type="password"]) h4,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="dialog"]:has(input[type="password"]) legend,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="dialog"]:has(input[type="password"]) label,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="dialog"]:has(input[type="password"]) .ui-dialog-title,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="dialog"]:has(input[type="password"]) .box_title,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-dialog:has(input[type="password"]) h1,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-dialog:has(input[type="password"]) h2,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-dialog:has(input[type="password"]) h3,
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .ui-dialog:has(input[type="password"]) .ui-dialog-title {
+  color: var(--his-text) !important;
 }
 
 /* Elegant Dark Mode Student ID Card */

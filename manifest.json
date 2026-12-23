@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BTU Portal Enhancer",
-  "version": "4.5.5",
+  "version": "4.5.10",
   "description": "Master extension with completely isolated modules for BTU Cottbus-Senftenberg QISPOS 11 and myBTU HISinOne. CAS login excluded.",
   "permissions": [
     "storage"
@@ -45,7 +45,7 @@
         "src/qispos/qispos.js",
         "src/shared/hub.js"
       ],
-      "run_at": "document_idle"
+      "run_at": "document_end"
     },
     {
       "matches": [
@@ -68,7 +68,7 @@
         "src/mybtu/mybtu.js",
         "src/shared/hub.js"
       ],
-      "run_at": "document_idle"
+      "run_at": "document_end"
     }
   ]
 }

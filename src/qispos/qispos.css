@@ -4,6 +4,15 @@
    100% local, zero remote resources, WCAG AA+ contrast.
    ========================================================================== */
 
+/* Zero-FOUC pre-paint hold until saved theme + initial DOM enhancements finish */
+html[data-btu-boot="1"] body {
+  opacity: 0 !important;
+}
+
+html[data-btu-enhanced="true"] body {
+  transition: opacity 0.08s ease-out;
+}
+
 html[data-btu-enhanced="false"] .btu-injected {
   display: none !important;
 }
@@ -113,6 +122,7 @@ html[data-btu-enhanced="true"][data-btu-density="compact"] {
 
 /* ---------- Base Reset & Page Canvas ---------- */
 
+html[data-btu-enhanced="true"],
 html[data-btu-enhanced="true"] body {
   background: var(--btu-bg) !important;
   color: var(--btu-text) !important;

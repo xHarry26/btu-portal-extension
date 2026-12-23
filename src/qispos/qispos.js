@@ -17,7 +17,11 @@
     document.getElementById('BTUwrapper') ||
     document.getElementById('wrapper') ||
     document.querySelector('.divcontent');
-  if (!portalRoot) return;
+  if (!portalRoot) {
+    document.documentElement.dataset.btuDomReady = '1';
+    delete document.documentElement.dataset.btuBoot;
+    return;
+  }
 
   document.documentElement.dataset.btuInit = '1';
   document.documentElement.dataset.btuPortal = 'qispos';
@@ -2331,4 +2335,8 @@
   enhanceDataTables();
   enhanceAccessibility();
   enhanceFooterCredit();
+  document.documentElement.dataset.btuDomReady = '1';
+  if (document.documentElement.dataset.btuPrefsReady === '1') {
+    delete document.documentElement.dataset.btuBoot;
+  }
 })();
