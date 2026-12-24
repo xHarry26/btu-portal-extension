@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BTU Portal Enhancer",
-  "version": "4.6.3",
+  "version": "4.7.6",
   "description": "Master extension with completely isolated modules for BTU Cottbus-Senftenberg QISPOS 11 and myBTU HISinOne. CAS login excluded.",
   "permissions": [
     "storage"

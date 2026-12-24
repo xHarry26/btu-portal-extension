@@ -540,7 +540,7 @@
 
   // ---------- Module Description Info Badges (Credits · Prereqs · Exam) ----------
 
-  const MODULE_CACHE_KEY = 'btuModuleInfoCacheV1';
+  const MODULE_CACHE_KEY = 'btuModuleInfoCacheV2';
   const MODULE_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days (public course catalog data only)
   const moduleInfoCache = new Map(); // Loaded from chrome.storage.local on startup
   const modulePreviewCache = new Map(); // Full rich preview (in-memory only)
@@ -765,10 +765,41 @@
       /^prüfungsform$/,
       /^art der prüfung$/
     ]);
+    const lecturerField = extractFieldByLabels(doc, [
+      /^responsible staff member$/,
+      /^responsible lecturer$/,
+      /^lecturer$/,
+      /^modulverantwortliche(?:r|\*r|\/r)?$/,
+      /^verantwortliche(?:r|\*r)?$/
+    ]);
+    const freqField = extractFieldByLabels(doc, [
+      /^frequency of offer$/,
+      /^frequency$/,
+      /^angebotshäufigkeit$/,
+      /^turnus$/
+    ]);
+    const langField = extractFieldByLabels(doc, [
+      /^language of teaching\s*\/\s*examination$/,
+      /^language of instruction$/,
+      /^language$/,
+      /^lehrsprache$/,
+      /^unterrichtssprache$/,
+      /^sprache$/
+    ]);
+    const limitField = extractFieldByLabels(doc, [
+      /^limited number of participants$/,
+      /^maximum number of participants$/,
+      /^begrenzte teilnehmerzahl$/,
+      /^teilnehmerbegrenzung$/
+    ]);
 
     let credits = creditsField ? (creditsField.text.match(/\d+(?:[.,]\d+)?/) || [creditsField.text])[0] : '';
     let prereq = parseMandatoryPrereqs(prereqField);
     let exam = examField ? examField.text : '';
+    let lecturer = lecturerField ? lecturerField.text : '';
+    let frequency = freqField ? freqField.text : '';
+    let language = langField ? langField.text : '';
+    let limit = limitField ? limitField.text : '';
 
     // Plain-text fallback (handles BTU /modul/<code> pages cleanly)
     const bodyText = ((doc.body && doc.body.textContent) || '').replace(/\u00a0/g, ' ');
@@ -790,7 +821,7 @@
     }
 
     // Also try line-by-line label -> next-line value (matches BTU /modul/14015 copied structure!)
-    if (!credits || !prereq || !exam) {
+    if (!credits || !prereq || !exam || !lecturer || !frequency || !language || !limit) {
       const lines = bodyText
         .split(/\r?\n/)
         .map((l) => l.trim())
@@ -813,16 +844,135 @@
           /^(module examination|type of examination|modulprüfung|prüfungsform)$/.test(key)
         ) {
           exam = nextVal;
+        } else if (
+          !lecturer &&
+          /^(responsible staff member|responsible lecturer|modulverantwortliche(?:r|\*r)?)$/.test(key)
+        ) {
+          lecturer = nextVal;
+        } else if (!frequency && /^(frequency of offer|angebotshäufigkeit|turnus)$/.test(key)) {
+          frequency = nextVal;
+        } else if (
+          !language &&
+          /^(language of teaching\s*\/\s*examination|language of instruction|language|lehrsprache|unterrichtssprache)$/.test(key)
+        ) {
+          language = nextVal;
+        } else if (
+          !limit &&
+          /^(limited number of participants|begrenzte teilnehmerzahl|teilnehmerbegrenzung)$/.test(key)
+        ) {
+          limit = nextVal;
         }
       }
     }
 
-    if (!credits && !prereq && !exam) return null;
-    return { credits, prereq, exam };
+    // Normalize limit (omit if "None" / "Keine" / "Unbegrenzt")
+    if (limit && /^(none|keine|nein|no|unbegrenzt|unlimited|-|–|—)$/i.test(limit.trim())) {
+      limit = '';
+    }
+    // Trim overly long multi-lecturer strings to first lecturer cleanly
+    if (lecturer && lecturer.length > 64) {
+      const firstLine = lecturer.split(/\r?\n|;/)[0].trim();
+      lecturer = firstLine.length > 64 ? `${firstLine.slice(0, 61)}…` : firstLine;
+    }
+
+    if (!credits && !prereq && !exam && !lecturer && !frequency && !language) return null;
+    return { credits, prereq, exam, lecturer, frequency, language, limit };
+  }
+
+  function formatExamShort(examText) {
+    if (!examText) return '';
+    const m = examText.match(/\b(MCA|MAP|MTP|MP)\b/i);
+    if (m) return m[1].toUpperCase();
+    if (/continuous assessment|modulbegleitend/i.test(examText)) return 'MCA';
+    if (/final module examination|modulabschlussprüfung/i.test(examText)) return 'MAP';
+    return examText.length > 26 ? `${examText.slice(0, 24)}…` : examText;
   }
 
   function renderModuleBadges(li, info) {
     if (!info) return;
+
+    // 1. Right-side Exam format (MCA/MAP) + stacked ECTS / LP badge group
+    const oldRight = li.querySelector(':scope > .btu-card-right, :scope > .btu-card-ects');
+    if (oldRight) oldRight.remove();
+    if (info.exam || info.credits) {
+      const rightBox = document.createElement('div');
+      rightBox.className = 'btu-card-right btu-injected';
+
+      if (info.exam) {
+        const exBox = document.createElement('span');
+        exBox.className = 'btu-card-exam';
+        exBox.textContent = formatExamShort(info.exam);
+        exBox.title = info.exam;
+        rightBox.appendChild(exBox);
+      }
+
+      if (info.credits) {
+        const ectsBox = document.createElement('div');
+        ectsBox.className = 'btu-card-ects';
+        const num = document.createElement('span');
+        num.className = 'btu-card-ects-num';
+        num.textContent = info.credits;
+        const lbl = document.createElement('span');
+        lbl.className = 'btu-card-ects-lbl';
+        lbl.textContent = LANG === 'de' ? 'LP' : 'ECTS';
+        ectsBox.appendChild(num);
+        ectsBox.appendChild(lbl);
+        rightBox.appendChild(ectsBox);
+      }
+
+      li.insertBefore(rightBox, li.firstChild);
+    }
+
+    // 2. Subtle horizontal metadata line (Lecturer · Frequency) right under course title
+    let meta = li.querySelector(':scope > .btu-card-meta');
+    if (info.lecturer || info.frequency) {
+      if (!meta) {
+        meta = document.createElement('div');
+        meta.className = 'btu-card-meta btu-injected';
+      }
+      meta.textContent = '';
+
+      if (info.lecturer) {
+        const p = document.createElement('span');
+        p.className = 'btu-card-meta-row';
+        p.title = info.lecturer;
+        const ic = document.createElement('span');
+        ic.className = 'btu-card-meta-ic';
+        ic.setAttribute('aria-hidden', 'true');
+        ic.textContent = '👤';
+        const tx = document.createElement('span');
+        tx.className = 'btu-card-meta-txt';
+        tx.textContent = info.lecturer;
+        p.appendChild(ic);
+        p.appendChild(tx);
+        meta.appendChild(p);
+      }
+
+      if (info.frequency) {
+        const p = document.createElement('span');
+        p.className = 'btu-card-meta-row';
+        p.title = info.frequency;
+        const ic = document.createElement('span');
+        ic.className = 'btu-card-meta-ic';
+        ic.setAttribute('aria-hidden', 'true');
+        ic.textContent = /winter/i.test(info.frequency)
+          ? '❄'
+          : /summer|sommer/i.test(info.frequency)
+            ? '☀'
+            : '📅';
+        const tx = document.createElement('span');
+        tx.className = 'btu-card-meta-txt';
+        tx.textContent = info.frequency;
+        p.appendChild(ic);
+        p.appendChild(tx);
+        meta.appendChild(p);
+      }
+    } else if (meta) {
+      meta.remove();
+      meta = null;
+    }
+
+    // 2. Compact badge pills row (Credits, Limit, Language, Exam format, Prerequisites)
     let row = li.querySelector(':scope > .btu-mod-badges');
     if (!row) {
       row = document.createElement('div');
@@ -831,13 +981,25 @@
       if (nestedUl) li.insertBefore(row, nestedUl);
       else li.appendChild(row);
     }
+    if (meta && meta.parentElement !== li) {
+      li.insertBefore(meta, row);
+    }
     row.textContent = '';
 
-    if (info.credits) {
-      const c = document.createElement('span');
-      c.className = 'btu-mod-badge btu-mod-badge--credits';
-      c.textContent = `${LANG === 'de' ? 'LP' : 'Credits'}: ${info.credits}`;
-      row.appendChild(c);
+    if (info.limit) {
+      const lim = document.createElement('span');
+      lim.className = 'btu-mod-badge btu-mod-badge--limit';
+      const limNum = (info.limit.match(/\d+/) || [info.limit])[0];
+      lim.textContent = LANG === 'de' ? `Max. ${limNum}` : `Limited: ${limNum}`;
+      lim.title = info.limit;
+      row.appendChild(lim);
+    }
+
+    if (info.language) {
+      const lg = document.createElement('span');
+      lg.className = 'btu-mod-badge btu-mod-badge--lang';
+      lg.textContent = info.language;
+      row.appendChild(lg);
     }
 
     if (info.prereq) {
@@ -847,20 +1009,11 @@
       const pStatus = info.prereq.hasPrereq
         ? `${LANG === 'de' ? 'JA' : 'YES'}-${info.prereq.count}`
         : LANG === 'de' ? 'NEIN' : 'NO';
-      p.textContent = `${
-        LANG === 'de' ? 'Verbindliche Voraussetzungen' : 'Mandatory Prerequisites'
-      }: ${pStatus}`;
+      p.textContent = `${LANG === 'de' ? 'Voraussetzungen' : 'Prerequisites'}: ${pStatus}`;
       if (info.prereq.hasPrereq && info.prereq.raw) {
         p.title = info.prereq.raw;
       }
       row.appendChild(p);
-    }
-
-    if (info.exam) {
-      const ex = document.createElement('span');
-      ex.className = 'btu-mod-badge btu-mod-badge--exam';
-      ex.textContent = `${LANG === 'de' ? 'Prüfung' : 'Exam'}: ${info.exam}`;
-      row.appendChild(ex);
     }
   }
 
@@ -1199,6 +1352,10 @@
         li.classList.add('btu-tree-leaf');
         moduleItems.push(li);
       }
+    }
+
+    for (const li of allItems) {
+      if (li.classList.contains('btu-tree-empty')) continue;
 
       // Style Register & Cancel action links as crisp pills
       const links = Array.from(li.querySelectorAll('a[href]')).filter((a) => a.closest('li') === li);
@@ -1841,11 +1998,20 @@
             return;
           }
 
+          const existingRight = li.querySelector(':scope > .btu-card-right, :scope > .btu-card-ects');
+          const existingMeta = li.querySelector(':scope > .btu-card-meta');
           const existingBadges = li.querySelector(':scope > .btu-mod-badges');
           const imported = document.importNode(updatedLi, true);
           li.replaceChildren(...Array.from(imported.childNodes));
+          if (existingRight) {
+            li.insertBefore(existingRight, li.firstChild);
+          }
+          const nestedUl = li.querySelector(':scope > ul');
+          if (existingMeta) {
+            if (nestedUl) li.insertBefore(existingMeta, nestedUl);
+            else li.appendChild(existingMeta);
+          }
           if (existingBadges) {
-            const nestedUl = li.querySelector(':scope > ul');
             if (nestedUl) li.insertBefore(existingBadges, nestedUl);
             else li.appendChild(existingBadges);
           }
