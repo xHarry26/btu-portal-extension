@@ -25,12 +25,12 @@ html[data-btu-mybtu-enhanced="false"] .btu-his-credit {
 }
 
 html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] {
-  --his-navy: #002e54;
-  --his-blue: #0066b3;
-  --his-blue-hover: #004f8c;
-  --his-blue-soft: #eaf3fc;
-  --his-blue-border: #bfdbfe;
-  --his-crimson: #af193f;
+  --his-navy: #0e1419;
+  --his-blue: #00afd5;
+  --his-blue-hover: #0092b3;
+  --his-blue-soft: #e6f7fb;
+  --his-blue-border: #99dff0;
+  --his-crimson: #be123c;
   --his-crimson-soft: #fff1f2;
   --his-crimson-border: #fecdd3;
   --his-ok-bg: #ecfdf5;
@@ -40,21 +40,21 @@ html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] {
   --his-warn-border: #fde68a;
   --his-warn-text: #92400e;
 
-  --his-bg: #f3f6fb;
+  --his-bg: #f9f9f8;
   --his-surface: #ffffff;
-  --his-surface-subtle: #f8fafc;
-  --his-surface-hover: #eff5fc;
-  --his-border: #dce4ee;
-  --his-border-strong: #c4d1e0;
-  --his-text: #0f172a;
-  --his-text-secondary: #334155;
-  --his-muted: #64748b;
+  --his-surface-subtle: #f3f3f1;
+  --his-surface-hover: #eef6f9;
+  --his-border: #e5e5e2;
+  --his-border-strong: #d1d4d8;
+  --his-text: #111315;
+  --his-text-secondary: #444b52;
+  --his-muted: #656d76;
 
   --his-radius-sm: 2px;
   --his-radius-md: 4px;
   --his-radius-lg: 5px;
-  --his-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-  --his-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --his-shadow: 0 1px 3px rgba(17, 19, 21, 0.05);
+  --his-shadow-hover: 0 4px 12px rgba(17, 19, 21, 0.08);
   --his-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Open Sans", Roboto, sans-serif;
 }
 
@@ -949,11 +949,11 @@ html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"] .btu-his-credit a:
    ========================================================================== */
 
 html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] {
-  --his-navy: #070e1a;
-  --his-blue: #3b9eff;
-  --his-blue-hover: #7cc4ff;
-  --his-blue-soft: rgba(59, 158, 255, 0.14);
-  --his-blue-border: rgba(59, 158, 255, 0.34);
+  --his-navy: #0e1216;
+  --his-blue: #00afd5;
+  --his-blue-hover: #33c5e6;
+  --his-blue-soft: rgba(0, 175, 213, 0.14);
+  --his-blue-border: rgba(0, 175, 213, 0.4);
   --his-crimson: #fb7185;
   --his-crimson-soft: rgba(244, 63, 94, 0.14);
   --his-crimson-border: rgba(244, 63, 94, 0.34);
@@ -964,15 +964,15 @@ html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-the
   --his-warn-border: rgba(245, 158, 11, 0.36);
   --his-warn-text: #fde68a;
 
-  --his-bg: #06090f;
-  --his-surface: #0d131f;
-  --his-surface-subtle: #121a29;
-  --his-surface-hover: #182336;
-  --his-border: #1e293b;
-  --his-border-strong: #2d3e56;
-  --his-text: #f1f5f9;
-  --his-text-secondary: #cbd5e1;
-  --his-muted: #a3b3c6;
+  --his-bg: #0b0e11;
+  --his-surface: #11151a;
+  --his-surface-subtle: #181d23;
+  --his-surface-hover: #1d242c;
+  --his-border: #262c34;
+  --his-border-strong: #353e48;
+  --his-text: #f3f5f7;
+  --his-text-secondary: #c2cad2;
+  --his-muted: #9aa4b0;
   color-scheme: dark;
 }
 
@@ -1059,6 +1059,17 @@ html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-the
   color: var(--his-text) !important;
 }
 
+/* Eliminate ALL stark white borders/dividers across HISinOne wrappers in Dark Mode */
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] :is(header, nav, main, footer, section, article, aside, form, div, ul, li, hr):not(.btu-fab-wrap):not(.btu-popover):not(.btu-his-tab-btn):not(.btu-his-ql-card):not(.btu-his-pdf-row):not(.btu-his-id-portlet):not(.btu-his-id-valid-badge):not(.btu-his-status-banner):not(.btu-his-invoice-unpaid):not(.btu-his-invoice-paid) {
+  border-color: var(--his-border) !important;
+}
+
+html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] hr {
+  background: var(--his-border) !important;
+  background-color: var(--his-border) !important;
+  border-color: var(--his-border) !important;
+}
+
 /* Force crisp dark surfaces + light text across ALL Student Service boxes/headers/tabs */
 html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main div:not(.btu-his-id-card-body):not([class*="idCard"]):not([class*="studentId"]):not(.btu-his-status-banner):not(.btu-his-invoice-unpaid):not(.btu-his-invoice-paid),
 html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main section,
@@ -1121,8 +1132,8 @@ html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-the
 html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] main th *,
 html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="main"] th,
 html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] [role="main"] th * {
-  background: #141e2e !important;
-  color: #f1f5f9 !important;
+  background: #161b21 !important;
+  color: #f3f5f7 !important;
   border-color: var(--his-border-strong) !important;
 }
 
@@ -1309,10 +1320,10 @@ html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-the
 
 /* Elegant Dark Mode Student ID Card */
 html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .btu-his-id-portlet {
-  background: linear-gradient(155deg, #0f1726 0%, #0b111d 100%) !important;
-  border: 1px solid #243247 !important;
+  background: linear-gradient(155deg, #13181e 0%, #0e1216 100%) !important;
+  border: 1px solid #2c343e !important;
   border-top: 3px solid var(--his-blue) !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.38) !important;
 }
 
 html[data-btu-mybtu-enhanced="true"][data-btu-portal="mybtu"][data-btu-mybtu-theme="dark"] .btu-his-id-card-body,

@@ -1,11 +1,11 @@
 :root {
-  --bg: #f4f6fa;
+  --bg: #f9f9f8;
   --surface: #ffffff;
-  --border: #dce4ee;
-  --navy: #003865;
-  --blue: #006ab2;
-  --text: #0f172a;
-  --muted: #55647a;
+  --border: #e5e5e2;
+  --navy: #0e1419;
+  --blue: #00afd5;
+  --text: #111315;
+  --muted: #656d76;
   --ok-bg: #ecfdf5;
   --ok-border: #a7f3d0;
   --ok-text: #065f46;
@@ -46,7 +46,7 @@ body {
   width: 34px;
   height: 34px;
   border-radius: 8px;
-  background: linear-gradient(135deg, #006ab2, #0088e0);
+  background: linear-gradient(135deg, #0092b3, #00afd5);
   color: #ffffff;
   font-weight: 800;
   font-size: 12px;
@@ -113,11 +113,11 @@ body {
 
 .seg-btn:hover {
   color: var(--text);
-  background: #eef4fb;
+  background: #eef6f9;
 }
 
 .seg-btn.is-active {
-  background: var(--navy);
+  background: var(--blue);
   color: #ffffff;
 }
 
@@ -137,7 +137,7 @@ body {
   font-weight: 500;
 }
 
-.row-toggle + .row-toggle {
+.row-toggle+.row-toggle {
   border-top: 1px solid var(--border);
 }
 
@@ -183,11 +183,11 @@ body {
   transition: transform 0.16s ease;
 }
 
-.switch input:checked + .slider {
+.switch input:checked+.slider {
   background: #22c55e;
 }
 
-.switch input:checked + .slider::before {
+.switch input:checked+.slider::before {
   transform: translateX(18px);
 }
 
@@ -237,4 +237,3 @@ body {
 .about-links a:hover {
   text-decoration: underline;
 }
-
