@@ -8,6 +8,17 @@ Modernizes **QISPOS 11** (`b-tu.de/qispos11`) and **myBTU HISinOne** (`b-tu.de/m
 
 ---
 
+## Preview
+
+| Light Mode | Dark Mode |
+| :---: | :---: |
+| ![QISPOS 11 Exam Registration — Light Mode](docs/screenshots/qispos-light.png) | ![QISPOS 11 Exam Registration — Dark Mode](docs/screenshots/qispos-dark.png) |
+| *QISPOS 11 Exam Tree (Light)* | *QISPOS 11 Exam Tree (Dark)* |
+| ![myBTU HISinOne — Light Mode](docs/screenshots/mybtu-light.png) | ![myBTU HISinOne with BTU Hub — Dark Mode](docs/screenshots/mybtu-dark.png) |
+| *myBTU HISinOne (Light)* | *myBTU HISinOne & BTU Hub (Dark)* |
+
+---
+
 ## Highlights
 
 | Module | Scope | Core Capabilities |
@@ -25,7 +36,7 @@ Modernizes **QISPOS 11** (`b-tu.de/qispos11`) and **myBTU HISinOne** (`b-tu.de/m
 - **Exam Registration Tree:**
   - Automatically expands subcategories so every course is immediately searchable.
   - Category tab bar, inline course expansion, persistent search filter across refreshes, and a *Registered only* filter chip.
-  - Fetches public `/modul/<code>` catalog metadata (Credits, Mandatory Prerequisites, Module Examination) with a 7-day local `chrome.storage.local` cache and compact `(i)` hover previews.
+  - Fetches public `/modul/<code>` catalog metadata (Lecturer, Frequency of Offer, Language, Participant Limit, Mandatory Prerequisites, and right-aligned `MCA`/`MAP` + `ECTS`/`LP` badges) with a 7-day local `chrome.storage.local` cache and compact `(i)` hover previews.
 - **Direct Exam & Grade Tables:** Auto-loads registered exams and grade overviews directly under the degree picker with grouped **Download PDF ↗** and **Open full table →** controls.
 - **Productivity & Localization:** Instant client-side table filtering, local session inactivity countdown, and full DE/EN UI support synchronized with QISPOS's language toggle.
 
